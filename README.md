@@ -14,12 +14,18 @@
 </p>
 
 <p align="center">
+  <a href="https://autonick.onrender.com"><strong>Abrir a demonstração online</strong></a>
+  <br>
+  <sub>Dados fictícios e um cenário só seu a cada visita. O primeiro acesso pode levar até 1 minuto enquanto o servidor acorda.</sub>
+</p>
+
+<p align="center">
   <img src="docs/imagens/painel-empresarial.webp" alt="Painel da área Business com pedidos, orçamentos, ordens de serviço, vendas do mês e alertas de estoque" width="900">
 </p>
 
 O AutoniCK é uma aplicação web progressiva (PWA) que reúne a gestão de micro e pequenos negócios e a relação desses negócios com os seus clientes. A empresa organiza vendas, estoque, financeiro, serviços e ordens de serviço; o cliente encontra estabelecimentos, pede produtos e orçamentos e acompanha cada atendimento. A plataforma tem três áreas: **Business** (gestão da empresa), **Cliente** (descoberta e acompanhamento) e **Admin CK** (moderação e administração).
 
-> **Situação atual:** o AutoniCK está em desenvolvimento contínuo e ainda não opera como serviço aberto ao público. Esta versão roda localmente, com dados fictícios, e não processa pagamentos reais.
+> **Situação atual:** o AutoniCK está em desenvolvimento contínuo e ainda não opera como serviço aberto ao público. Há uma [demonstração online](https://autonick.onrender.com) e uma versão para rodar localmente, ambas com dados fictícios e sem pagamentos reais.
 
 ## Sumário
 
@@ -193,7 +199,7 @@ A configuração pública escolhe o backend de forma explícita: `neon`, `java-l
 - **Visitante anônimo** só chama as funções da vitrine pública. Rotas de pessoa exigem token de pessoa.
 - **Isolamento entre empresas** pelas regras do banco (RLS e checagens nas funções), conferido pelos testes com gestores de empresas diferentes.
 - **Painel CK** conferido duas vezes: na API, antes de chamar a função, e de novo na própria função.
-- **Demonstração pública (preparada, não publicada):** entrada só pelas pessoas fictícias (e-mail e senha são recusados), um cenário próprio por visitante e isolamento fechado por padrão (uma conta sem cenário é recusada). Há também limite de criação de cenários por origem e no total, e limite de operações por minuto.
+- **Demonstração pública:** entrada só pelas pessoas fictícias (e-mail e senha são recusados), um cenário próprio por visitante e isolamento fechado por padrão (uma conta sem cenário é recusada). Há também limite de criação de cenários por origem e no total, e limite de operações por minuto.
 - **Por padrão a API só aceita PostgreSQL local.** Um banco remoto exige configuração explícita e o modo de demonstração.
 - **Cabeçalhos de segurança:** Content Security Policy restritiva (sem scripts ou estilos inline), `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy` e `Permissions-Policy`.
 - **Sem segredos no repositório:** a configuração da execução local é gerada a cada início, com senha aleatória para o papel da API.
@@ -281,7 +287,7 @@ Os números acima vêm da execução local mais recente, em Linux com JDK 21 e P
 ## Limitações conhecidas
 
 - Versão em desenvolvimento contínuo, executada localmente com dados fictícios. Ainda não há serviço em produção, contas reais nem pagamentos reais.
-- A demonstração pública está preparada no código, mas não publicada, e a hospedagem ainda não foi escolhida.
+- A demonstração pública roda em [autonick.onrender.com](https://autonick.onrender.com): API Java e PWA num único serviço do Render (plano gratuito, que hiberna sem uso) e banco num projeto próprio do Neon. A imagem é montada por `deploy/render/Dockerfile`.
 - **Windows:** o inicializador `AutoniCK-local.cmd` foi executado manualmente num computador com Windows usando o **JDK 27**. A página inicial abriu em `http://127.0.0.1:8080`, com a identidade visual, e os quatro perfis fictícios (Cliente, Gestor, Funcionária e CK Admin) foram acessados e explorados, sem problemas relatados. Foi uma exploração manual, não uma regressão completa. A suíte automatizada usa o JDK 21; não há garantia de compatibilidade com outras versões do Java além das que foram efetivamente usadas.
 - WebKit/Safari, instalação da PWA em aparelhos reais e leitores de tela ainda não tiveram validação manual completa.
 - Uploads de imagens e arquivos não estão implementados.
