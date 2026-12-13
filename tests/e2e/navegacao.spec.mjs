@@ -14,8 +14,14 @@ for (const caminho of PAGINAS) {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('main#conteudo')).toHaveCount(1);
     await expect(page.locator('a.pular-conteudo')).toHaveAttribute('href', '#conteudo');
-    await expect(page.locator('.faixa-demo').first()).toContainText(/DEMONSTRAÇÃO|VERSÃO DE DESENVOLVIMENTO/);
-    await expect(page.locator('#cabecalho nav[aria-label="Principal"]')).toBeVisible();
+    if (caminho === '/') {
+      // Página inicial pública: identidade própria, sem o cabeçalho do app; o aviso de versão fica no selo do herói.
+      await expect(page.locator('.selo')).toContainText('demonstração com dados fictícios');
+      await expect(page.locator('nav[aria-label="Seções"]')).toHaveCount(1);
+    } else {
+      await expect(page.locator('.faixa-demo').first()).toContainText(/DEMONSTRAÇÃO|VERSÃO DE DESENVOLVIMENTO/);
+      await expect(page.locator('#cabecalho nav[aria-label="Principal"]')).toBeVisible();
+    }
     await page.waitForLoadState('networkidle');
     expect(erros).toEqual([]);
   });

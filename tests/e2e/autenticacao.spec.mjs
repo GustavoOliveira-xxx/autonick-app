@@ -227,7 +227,7 @@ test('D-08: entrar pela outra área encerra a sessão anterior antes de abrir ou
 test('apresentação: "Criar conta" de cliente e de negócio abrem a seção de cadastro da entrada certa', async ({ page }) => {
   for (const [nome, url, titulo] of [['Criar conta de cliente', /\/cliente\/entrar\.html#titulo-criar$/, 'Criar conta Cliente'],
     ['Criar conta Business', /\/business\/entrar\.html#titulo-criar$/, 'Criar conta Business']]) {
-    await page.goto('/');
+    await page.goto('/entrar.html');
     await page.getByRole('link', { name: nome }).click();
     await expect(page).toHaveURL(url);
     await expect(page.locator('#titulo-criar')).toHaveText(titulo);
@@ -240,7 +240,7 @@ test('apresentação → "Entrar como cliente": o Cliente entra e chega à busca
     usuarios: [{ id: 'c1', name: 'Cliente Demo', email: 'cliente.demo@autonick-teste.example', senha: 'senha-forte-1' }],
     perfis: [{ id: 'pc', auth_user_id: 'c1', tipo_conta: 'cliente', nome: 'Cliente Demo', criado_em: '2026-11-19T03:12:41Z' }],
   });
-  await page.goto('/');
+  await page.goto('/entrar.html');
   await page.getByRole('link', { name: 'Entrar como cliente' }).click();
   await expect(page).toHaveURL(/\/cliente\/entrar\.html$/);
   await page.locator('#entrar-email').fill('cliente.demo@autonick-teste.example');
@@ -254,7 +254,7 @@ test('apresentação → "Entrar no Business": o Gestor entra e chega à área B
     usuarios: [{ id: 'g1', name: 'Gestor Demo', email: 'gestor.demo@autonick-teste.example', senha: 'senha-forte-1' }],
     perfis: [{ id: 'pg', auth_user_id: 'g1', tipo_conta: 'business', nome: 'Gestor Demo', criado_em: '2026-11-19T03:13:33Z' }],
   });
-  await page.goto('/');
+  await page.goto('/entrar.html');
   await page.getByRole('link', { name: 'Entrar no Business' }).click();
   await expect(page).toHaveURL(/\/business\/entrar\.html$/);
   await page.locator('#entrar-email').fill('gestor.demo@autonick-teste.example');

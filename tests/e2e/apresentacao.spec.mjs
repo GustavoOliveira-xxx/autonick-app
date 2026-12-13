@@ -17,10 +17,10 @@ const tempo = (page) => page.locator(SINO).getAttribute('data-t').then(Number);
 test.describe('sem JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('imagem estática e os quatro botões funcionam sem JavaScript', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/entrar.html');
     await expect(page.locator('.heroi-sino__poster')).toBeVisible();
     for (const [nome, destino, titulo] of DESTINOS) {
-      await page.goto('/');
+      await page.goto('/entrar.html');
       const link = page.getByRole('link', { name: nome, exact: true });
       await expect(link).toBeVisible();
       await expect(link).toHaveAttribute('href', destino);
@@ -33,7 +33,7 @@ test.describe('sem JavaScript', () => {
 
 test('estrutura: texto e ações de um lado, sino do outro; espaço do sino reservado desde o início', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 860 });
-  await page.goto('/');
+  await page.goto('/entrar.html');
   const caixaAntes = await page.locator('.heroi-sino__palco').boundingBox();
   const texto = await page.locator('.apresentacao__texto').boundingBox();
   expect(caixaAntes.x).toBeGreaterThan(texto.x + texto.width - 1);
@@ -50,7 +50,7 @@ test('laço: dois ciclos completos, sem parar, sem sumir e sem erro no console',
   const erros = [];
   page.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
   page.on('pageerror', (e) => erros.push(e.message));
-  await page.goto('/');
+  await page.goto('/entrar.html');
   await pronto(page);
   await expect(page.locator(SINO)).toHaveAttribute('data-rodando', 'sim');
   await expect(page.locator(SINO)).toHaveAttribute('data-ciclos', '2', { timeout: 90_000 });
@@ -66,7 +66,7 @@ for (const [nome, tamanho] of [
 ]) {
   test(`laço sem botão de pausa na apresentação (${nome})`, async ({ page }) => {
     await page.setViewportSize(tamanho);
-    await page.goto('/');
+    await page.goto('/entrar.html');
     await pronto(page);
     const sino = page.locator(SINO);
     await expect(sino).toHaveAttribute('data-rodando', 'sim');
@@ -83,7 +83,7 @@ for (const [nome, tamanho] of [
 
 test('para fora da tela e com a aba oculta; volta do mesmo ponto', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 420 }); // janela baixa: rolando até o fim, o sino sai inteiro da tela
-  await page.goto('/');
+  await page.goto('/entrar.html');
   await pronto(page);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   expect(await page.locator('.heroi-sino__palco').evaluate((el) => el.getBoundingClientRect().bottom)).toBeLessThan(0);
@@ -107,7 +107,7 @@ test('movimento reduzido: começa estático, sem baixar o 3D; toca uma vez sob p
   const page = await contexto.newPage();
   const pedidos = [];
   page.on('request', (r) => pedidos.push(new URL(r.url()).pathname));
-  await page.goto('/');
+  await page.goto('/entrar.html');
   await page.waitForTimeout(1500);
   await expect(page.locator(SINO)).toHaveAttribute('data-estado', 'estatico');
   await expect(page.locator('.heroi-sino__poster')).toBeVisible();
@@ -127,7 +127,7 @@ test('movimento reduzido: começa estático, sem baixar o 3D; toca uma vez sob p
 
 test('sem o GLB: fica a imagem estática, sem "Carregando", e os botões seguem funcionando', async ({ page }) => {
   await page.route('**/assets/sino/*.glb', (rota) => rota.fulfill({ status: 404, body: 'não encontrado' }));
-  await page.goto('/');
+  await page.goto('/entrar.html');
   await expect(page.locator(SINO)).toHaveAttribute('data-estado', 'falhou', { timeout: 30_000 });
   await expect(page.locator(SINO)).toHaveAttribute('data-motivo', /404/);
   await expect(page.locator('.heroi-sino__poster')).toBeVisible();
@@ -140,14 +140,14 @@ test('sem o GLB: fica a imagem estática, sem "Carregando", e os botões seguem 
 
 test('sem o Three.js: fica a imagem estática', async ({ page }) => {
   await page.route('**/vendor/three/**', (rota) => rota.abort());
-  await page.goto('/');
+  await page.goto('/entrar.html');
   await expect(page.locator(SINO)).toHaveAttribute('data-estado', 'falhou', { timeout: 30_000 });
   await expect(page.locator('.heroi-sino__poster')).toBeVisible();
   await expect(page.locator(CONTROLE)).toHaveCount(0);
 });
 
 test('ao sair da página, o laço para e a cena é liberada', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/entrar.html');
   await pronto(page);
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: false })));
   await expect(page.locator(SINO)).toHaveAttribute('data-estado', 'encerrado');
@@ -159,7 +159,7 @@ test('ao sair da página, o laço para e a cena é liberada', async ({ page }) =
 test('celular: título e sino lado a lado; as duas entradas cabem na primeira tela', async ({ browser }) => {
   const contexto = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   const page = await contexto.newPage();
-  await page.goto('/');
+  await page.goto('/entrar.html');
   await pronto(page);
   for (const [nome] of DESTINOS) {
     const caixa = await page.getByRole('link', { name: nome, exact: true }).boundingBox();
@@ -178,7 +178,7 @@ test('sem WebGL: imagem estática e botões funcionando', async ({ page }) => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (tipo, ...resto) { return /webgl/i.test(tipo) ? null : original.call(this, tipo, ...resto); };
   });
-  await page.goto('/');
+  await page.goto('/entrar.html');
   const sino = page.locator(SINO);
   await expect(sino).toHaveAttribute('data-estado', 'falhou', { timeout: 30_000 });
   await expect(sino).toHaveAttribute('data-motivo', /WebGL/);

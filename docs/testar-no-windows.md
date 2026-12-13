@@ -58,7 +58,7 @@ Endereço: **http://127.0.0.1:8080/**. Use Chrome ou Edge. O aplicativo só resp
 
 ## 6. Entrar com as pessoas fictícias
 
-1. Na página inicial, escolha **Cliente** ou **Business** e clique em **Entrar**.
+1. Na página inicial, clique em **Entrar**; depois escolha **Cliente** ou **Business** e clique em **Entrar** de novo.
 2. Na seção **Entrar na demonstração**, clique numa pessoa, por exemplo **Entrar como Rafael Souza**, o gestor da assistência técnica.
 3. Também é possível entrar pelo formulário com o e-mail da pessoa e a senha `demo1234`. Os e-mails são `cliente@autonick-teste.example`, `gestor@autonick-teste.example`, `funcionario@autonick-teste.example`, `ck@autonick-teste.example` e assim por diante.
 4. Na área Business, abra **Minhas empresas** e escolha a empresa para ver painel, vendas, estoque, financeiro, OS e demais módulos.

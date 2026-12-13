@@ -1,6 +1,7 @@
 /** Páginas percorridas pelos testes de navegador. As telas do M01 que viraram redirecionamento (M13b) têm teste próprio. */
 export const PAGINAS = [
   '/',
+  '/entrar.html',
   '/cliente/',
   '/cliente/empresa.html?e=00000000-0000-4000-8000-000000000000',
   '/cliente/demonstracao.html',

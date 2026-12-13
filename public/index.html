@@ -1,94 +1,326 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="js">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/js/tema-inicial.js"></script>
-  <title>AutoniCK | Gestão para pequenos negócios e serviços perto de você</title>
-  <meta name="description" content="AutoniCK, da CK Group: encontre produtos e serviços locais ou gerencie seu negócio. Versão de demonstração.">
-  <meta name="theme-color" content="#17121f">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/assets/brand/autonick-capacete-sino.svg" type="image/svg+xml">
-  <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/icons/icone-180.png">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/reset.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/componentes.css">
-  <link rel="stylesheet" href="/css/forja.css">
-  <link rel="stylesheet" href="/css/apresentacao.css">
-  <script type="module" src="/js/features/inicio.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoniCK · A forja solar dos pequenos negócios</title>
+<meta name="description" content="AutoniCK: gestão de micro e pequenos negócios (vendas, estoque, financeiro, serviços e ordens de serviço) e o caminho do cliente até a empresa, no mesmo pedido. Em desenvolvimento, com demonstração de dados fictícios.">
+<meta name="theme-color" content="#07040d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="AutoniCK">
+<meta property="og:title" content="AutoniCK · A forja solar dos pequenos negócios">
+<meta property="og:description" content="Gestão de micro e pequenos negócios e o caminho do cliente até a empresa, no mesmo pedido. Demonstração com dados fictícios.">
+<meta property="og:url" content="https://autonick.onrender.com/">
+<meta property="og:image" content="https://autonick.onrender.com/assets/pagina-inicial/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Página inicial do AutoniCK: o herói de elmo dourado com o sol e o título A forja solar dos pequenos negócios">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/brand/autonick-capacete-sino.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/icone-180.png">
+<link rel="preload" href="/assets/fonts/russo-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/pagina-inicial.css">
 </head>
-<body data-area="publico">
-  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
-  <p class="faixa-demo"><strong>VERSÃO DE DESENVOLVIMENTO</strong>: use apenas dados de teste.</p>
-  <header id="cabecalho" class="area-escura"></header>
-  <main id="conteudo" tabindex="-1">
-  <section class="heroi apresentacao area-escura" aria-labelledby="titulo-pagina">
-    <div class="palco-forja" aria-hidden="true">
-      <div class="palco-forja__ceu"></div>
-      <div class="palco-forja__cupula"><div class="palco-forja__raios"></div></div>
-      <div class="palco-forja__contraluz"></div>
-      <div class="palco-forja__piso"></div>
-      <div class="palco-forja__holofote"></div>
-      <div class="palco-forja__contato"></div>
-      <div class="palco-forja__horizonte"></div>
-      <div class="palco-forja__reticula"></div>
-      <div class="palco-forja__vinheta"></div>
+<body>
+<a class="pular pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Abertura: a forja acende -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__brasa"></div>
+  <div class="intro__linha"></div>
+  <p class="intro__nome"><span>A</span><span>U</span><span>T</span><span>O</span><span>N</span><span>I</span><span class="ck">C</span><span class="ck">K</span></p>
+  <p class="intro__sub">acendendo a forja</p>
+  <div class="intro__sol"></div>
+</div>
+<button class="intro__pular" id="intro-pular" type="button">Pular abertura</button>
+
+<div class="fundos" aria-hidden="true"><i></i><i></i></div>
+<canvas class="palco3d" id="palco3d" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"><span class="cursor__ponto"></span><span class="cursor__anel"></span></div>
+
+<header class="topo" id="topo">
+  <a class="topo__marca" href="#heroi" aria-label="AutoniCK, voltar ao início">
+    <img src="/assets/pagina-inicial/autonick.webp" alt="Logo do AutoniCK" width="44" height="46">
+    <span>Autoni<b>CK</b></span>
+  </a>
+  <nav class="topo__nav" aria-label="Seções">
+    <a href="#lados">Dois lados</a>
+    <a href="#sino">Quem tocou?</a>
+    <a href="#erp">Gestão</a>
+    <a href="#mapa">São Paulo</a>
+    <a href="#pedido">O pedido</a>
+  </nav>
+  <a class="btn btn--fantasma btn--mag" href="/entrar.html"><span class="btn__txt">Entrar</span></a>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <!-- HERÓI -->
+  <section class="heroi" id="heroi" aria-labelledby="heroi-titulo">
+    <div class="heroi__reserva">
+      <img src="/assets/pagina-inicial/autonick.webp" alt="Logo do AutoniCK: herói de elmo dourado e capa vermelha segurando um sol" width="720" height="757">
     </div>
-    <div class="apresentacao__interno">
-      <div class="apresentacao__texto">
-        <h1 id="titulo-pagina">Bem-vindo ao <em>AutoniCK</em></h1>
-        <p class="apresentacao__resumo">Encontre negócios e serviços perto de você ou organize as vendas, o estoque e o atendimento do seu negócio.</p>
-        <div class="apresentacao__perfis">
-          <div class="perfil-acesso" role="group" aria-labelledby="perfil-cliente">
-            <p class="perfil-acesso__titulo" id="perfil-cliente"><b>Sou cliente</b> <span>encontrar negócios e serviços</span></p>
-            <div class="perfil-acesso__acoes">
-              <a class="botao botao--orbe" href="/cliente/entrar.html#titulo-criar">Criar conta<span class="visualmente-oculto"> de cliente</span></a>
-              <a class="botao botao--secundario" href="/cliente/entrar.html">Entrar<span class="visualmente-oculto"> como cliente</span></a>
-            </div>
-          </div>
-          <div class="perfil-acesso" role="group" aria-labelledby="perfil-negocio">
-            <p class="perfil-acesso__titulo" id="perfil-negocio"><b>Tenho um negócio</b> <span>organizar vendas, estoque e atendimento</span></p>
-            <div class="perfil-acesso__acoes">
-              <a class="botao botao--orbe" href="/business/entrar.html#titulo-criar">Criar conta<span class="visualmente-oculto"> Business</span></a>
-              <a class="botao botao--secundario" href="/business/entrar.html">Entrar<span class="visualmente-oculto"> no Business</span></a>
-            </div>
+    <div class="heroi__texto conteudo">
+      <p class="selo"><span class="selo__ponto"></span>Em desenvolvimento · demonstração com dados fictícios</p>
+      <h1 class="heroi__titulo" id="heroi-titulo">
+        <span class="linha">A forja solar</span>
+        <span class="linha">dos pequenos</span>
+        <span class="linha linha--ouro">negócios</span>
+      </h1>
+      <p class="heroi__lead">O AutoniCK junta a gestão do seu comércio ou serviço com o caminho do cliente até você. Vendas, estoque, financeiro e ordens de serviço de um lado. Encontrar, pedir e acompanhar do outro. O mesmo pedido, visto pelos dois.</p>
+      <div class="heroi__acoes">
+        <a class="btn btn--sol btn--mag" href="/entrar.html"><span class="btn__txt">Criar conta</span></a>
+        <a class="btn btn--aco btn--mag" href="/business/entrar.html"><span class="btn__txt">Experimentar</span></a>
+      </div>
+      <ul class="heroi__fatos" aria-label="Resumo">
+        <li><b>2</b> experiências: Business e Cliente</li>
+        <li><b>SP</b> cobertura inicial</li>
+        <li><b>R$ 0</b> para clientes e empresas</li>
+      </ul>
+    </div>
+    <a class="rolar" href="#lados"><span>Role para forjar</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <!-- FAIXA -->
+  <div class="faixa" aria-hidden="true">
+    <div class="faixa__trilho">
+      <span>Vendas</span><i>✦</i><span>Estoque físico, reservado e disponível</span><i>✦</i><span>Contas e caixas</span><i>✦</i><span>Parcelas</span><i>✦</i><span>Orçamentos por regras</span><i>✦</i><span>Ordens de serviço</span><i>✦</i><span>Agenda</span><i>✦</i><span>Equipe com permissões</span><i>✦</i><span>Vitrine</span><i>✦</i><span>Pedidos</span><i>✦</i><span>Avaliações</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- DOIS LADOS -->
+  <section class="lados" id="lados" aria-labelledby="lados-titulo" data-lado="cliente">
+    <div class="lados__palco conteudo">
+      <div class="lados__cabeca">
+        <p class="sobre">Um registro, dois lados</p>
+        <h2 id="lados-titulo">Um pedido. <span class="troca">Dois lados.</span></h2>
+        <p class="lados__sub">O orçamento que o cliente pede é o mesmo registro que a empresa responde. Gire o interruptor e veja o mesmo pedido pelos olhos de cada um.</p>
+      </div>
+
+      <button class="chave" id="chave" type="button" role="switch" aria-checked="true" aria-label="Ver o pedido como Cliente">
+        <span class="chave__rotulo chave__rotulo--b">Business</span>
+        <span class="chave__trilho"><span class="chave__alavanca"><i></i></span></span>
+        <span class="chave__rotulo chave__rotulo--c">Cliente</span>
+      </button>
+
+      <div class="lados__corpo">
+        <ol class="passos" id="passos">
+          <li class="passo" data-i="0"><button type="button" aria-label="Passo 01: Pedido de orçamento"><span class="passo__n">01</span><span class="passo__t">Pedido de orçamento</span></button></li>
+          <li class="passo" data-i="1"><button type="button" aria-label="Passo 02: Orçamento"><span class="passo__n">02</span><span class="passo__t">Orçamento</span></button></li>
+          <li class="passo" data-i="2"><button type="button" aria-label="Passo 03: Aceite"><span class="passo__n">03</span><span class="passo__t">Aceite</span></button></li>
+          <li class="passo" data-i="3"><button type="button" aria-label="Passo 04: Ordem de serviço"><span class="passo__n">04</span><span class="passo__t">Ordem de serviço</span></button></li>
+          <li class="passo" data-i="4"><button type="button" aria-label="Passo 05: Acompanhamento"><span class="passo__n">05</span><span class="passo__t">Acompanhamento</span></button></li>
+        </ol>
+
+        <div class="cartao3d" id="cartao3d">
+          <div class="cartao3d__giro">
+            <article class="face face--cliente" aria-hidden="false">
+              <header class="face__topo"><span class="face__area">Área Cliente</span><span class="face__estado" data-campo="estado">Enviado</span></header>
+              <p class="face__num">Pedido de orçamento nº 0142</p>
+              <h3 class="face__titulo" data-campo="titulo">Pedido enviado</h3>
+              <p class="face__texto" data-campo="texto"></p>
+              <div class="face__linha" data-campo="linha"></div>
+              <div class="face__acoes" data-campo="acoes"></div>
+              <p class="face__nota">Dados ilustrativos</p>
+            </article>
+            <article class="face face--business" aria-hidden="true">
+              <header class="face__topo"><span class="face__area">Área Business</span><span class="face__estado" data-campo="estado">Novo</span></header>
+              <p class="face__num">Pedido de orçamento nº 0142</p>
+              <h3 class="face__titulo" data-campo="titulo">Novo pedido</h3>
+              <p class="face__texto" data-campo="texto"></p>
+              <div class="face__linha" data-campo="linha"></div>
+              <div class="face__acoes" data-campo="acoes"></div>
+              <p class="face__nota">Dados ilustrativos</p>
+            </article>
           </div>
         </div>
-      </div>
-      <div class="heroi-sino" data-heroi-sino data-modelo="/assets/sino/autonick-sino-hq.glb">
-        <div class="heroi-sino__palco">
-          <img class="heroi-sino__poster" src="/assets/sino/autonick-sino-hq-poster.webp" width="600" height="600" alt="Bong, o sino do AutoniCK, em traço de quadrinho, com cara de durão e visores verdes." decoding="async">
+
+        <div class="lados__narra" aria-live="polite">
+          <p class="narra__quem" id="narra-quem">Cliente</p>
+          <p class="narra__txt" id="narra-txt"></p>
         </div>
       </div>
     </div>
   </section>
-    <div class="largura">
-    <div class="pilha-grande">
-      <section aria-labelledby="titulo-escolha" class="pilha">
-        <h2 id="titulo-escolha">O que você quer fazer?</h2>
-        <div class="escolhas">
-          <article class="cartao escolha">
-            <h3 class="cartao__titulo">Encontrar produtos e serviços</h3>
-            <p>Pesquise por nome, serviço, cidade ou bairro. Não precisa criar conta para olhar.</p>
-            <a class="botao" href="/cliente/">Começar a busca</a>
-          </article>
-          <article class="cartao escolha">
-            <h3 class="cartao__titulo">Gerenciar meu negócio</h3>
-            <p>Produtos, estoque, vendas e serviços da sua empresa em um só lugar.</p>
-            <a class="botao" href="/business/">Ir para o AutoniCK Business</a>
-          </article>
+
+  <!-- QUEM TOCOU -->
+  <section class="sino" id="sino" aria-labelledby="sino-titulo">
+    <div class="sino__raios" aria-hidden="true"></div>
+    <div class="sino__grade conteudo">
+      <div class="sino__texto">
+        <p class="sobre">Avisos do painel</p>
+        <h2 id="sino-titulo" class="sino__titulo">Quem <span>tocou?</span></h2>
+        <p>Chegou um pedido, um orçamento foi aceito, tem mensagem nova na conversa? O painel marca o que é novo e separa o que precisa de ação. O sino toca, você responde.</p>
+        <button class="btn btn--sol btn--mag" type="button" id="tocar"><span class="btn__txt">Tocar o sino</span></button>
+        <ul class="feed" id="feed" aria-live="polite" aria-label="Avisos de exemplo"></ul>
+      </div>
+      <div class="sino__palco" id="sino-palco">
+        <img class="sino__poster" src="/assets/sino/autonick-sino-hq-poster.webp" alt="Sino do AutoniCK, dourado, com rosto de guerreiro" width="600" height="600">
+        <svg class="sino__ondas" viewBox="0 0 400 400" aria-hidden="true">
+          <path d="M300 120 q40 80 0 160"/><path d="M330 90 q60 110 0 220"/><path d="M100 120 q-40 80 0 160"/><path d="M70 90 q-60 110 0 220"/>
+        </svg>
+        <div class="balao balao--blem" aria-hidden="true"><span>BLÉM!</span></div>
+        <div class="balao balao--quem" aria-hidden="true"><span>Quem tocou?</span></div>
+        <div class="balao balao--novo" aria-hidden="true"><span>Pedido novo!</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ERP -->
+  <section class="erp" id="erp" aria-labelledby="erp-titulo">
+    <div class="conteudo">
+      <div class="erp__cabeca">
+        <p class="sobre">Business</p>
+        <h2 id="erp-titulo">A oficina inteira, <span>num painel só</span></h2>
+        <p>Para comércio e prestação de serviços. Os módulos conversam: a ordem de serviço reserva material do estoque, o pedido aceito reserva o produto, o financeiro separa cada conta e cada caixa.</p>
+      </div>
+      <div class="bento">
+        <article class="bloco bloco--estoque" data-tilt>
+          <div class="bloco__luz"></div>
+          <h3>Estoque em três saldos</h3>
+          <p>Físico, reservado e disponível, por produto e variação. Movimentações propostas e aprovadas, alerta de estoque mínimo.</p>
+          <div class="saldos" id="saldos">
+            <div class="saldo"><span class="saldo__n" data-saldo="fisico">24</span><span class="saldo__r">Físico</span></div>
+            <div class="saldo saldo--res"><span class="saldo__n" data-saldo="reservado">6</span><span class="saldo__r">Reservado</span></div>
+            <div class="saldo saldo--disp"><span class="saldo__n" data-saldo="disponivel">18</span><span class="saldo__r">Disponível</span></div>
+          </div>
+          <div class="barra-saldo" aria-hidden="true"><i class="barra-saldo__res"></i><i class="barra-saldo__disp"></i></div>
+          <p class="bloco__eg">Disjuntor 20 A (exemplo). Passe o mouse ou toque: chega um pedido e reserva unidades.</p>
+        </article>
+        <article class="bloco bloco--fin" data-tilt>
+          <div class="bloco__luz"></div>
+          <h3>Financeiro sem mistura</h3>
+          <p>Contas e caixas separados, títulos a pagar e a receber com parcelas, pagamentos parciais, estornos, transferências e fechamento de período.</p>
+          <div class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="parcelas" aria-hidden="true"><span class="ok">1/3</span><span class="ok">2/3</span><span>3/3</span></div>
+        </article>
+        <article class="bloco bloco--agenda" data-tilt>
+          <div class="bloco__luz"></div>
+          <h3>Agenda da equipe</h3>
+          <p>Serviços e ordens de serviço no calendário de quem vai executar.</p>
+          <div class="agenda" aria-hidden="true">
+            <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span>
+            <i></i><i class="az"></i><i></i><i class="az"></i><i></i><i></i>
+          </div>
+        </article>
+        <article class="bloco bloco--os" data-tilt>
+          <div class="bloco__luz"></div>
+          <h3>Ordens de serviço completas</h3>
+          <p>Iniciar, pausar, retomar, informar conclusão, reabrir para revisão e encerrar. Notas internas, garantia e resumo em PDF.</p>
+          <div class="os-estados" aria-hidden="true"><span>Aguardando</span><span>Em execução</span><span>Pausada</span><span>Concluída</span><span>Encerrada</span></div>
+        </article>
+        <article class="bloco bloco--equipe" data-tilt>
+          <div class="bloco__luz"></div>
+          <h3>Equipe com permissões</h3>
+          <p>Convites, perfis de acesso por módulo e limite de desconto por perfil.</p>
+          <ul class="perms" aria-hidden="true"><li><span>Vendas</span><i class="on"></i></li><li><span>Financeiro</span><i></i></li><li><span>Estoque</span><i class="on"></i></li></ul>
+        </article>
+        <article class="bloco bloco--empresas" data-tilt>
+          <div class="bloco__luz"></div>
+          <h3>Mais de uma empresa</h3>
+          <p>Um gestor com várias empresas, e quem trabalha em mais de uma também entra com uma conta só.</p>
+          <div class="pilha" aria-hidden="true"><i></i><i></i><i></i></div>
+        </article>
+        <article class="bloco bloco--regras" data-tilt>
+          <div class="bloco__luz"></div>
+          <h3>Orçamento por regras</h3>
+          <p>Manual ou calculado pelas regras que a empresa define, com versões e validade.</p>
+          <div class="regra" aria-hidden="true"><span>mão de obra</span><b>+</b><span>material</span><b>+</b><span>deslocamento</span><b>=</b><em>estimativa</em></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAPA SP -->
+  <section class="mapa" id="mapa" aria-labelledby="mapa-titulo">
+    <div class="mapa__grade conteudo">
+      <div class="mapa__texto">
+        <p class="sobre">Cliente</p>
+        <h2 id="mapa-titulo">Começa pelo estado de <span>São Paulo</span></h2>
+        <p>O cliente procura empresas, produtos e serviços por cidade, bairro e categoria. A busca é digitada por você e não tem posições pagas: ninguém compra o topo da lista.</p>
+        <div class="busca" aria-hidden="true">
+          <span class="busca__campo"><small>Cidade</small><b id="busca-cidade">Campinas</b></span>
+          <span class="busca__campo"><small>Bairro</small><b id="busca-bairro">Cambuí</b></span>
+          <span class="busca__campo"><small>Categoria</small><b id="busca-cat">Serviços elétricos</b></span>
         </div>
-      </section>
-      <section aria-labelledby="titulo-sobre-demo" class="pilha introducao">
-        <h2 id="titulo-sobre-demo">Sobre esta versão</h2>
-        <p>Versão de desenvolvimento: tudo funciona de verdade, mas só com dados de teste. Não use dados reais. <a href="/ajuda.html">Saiba mais na Ajuda</a>.</p>
-      </section>
+        <p class="mapa__nota">Mapa ilustrativo da cobertura inicial. O app não usa GPS nem mapa.</p>
+      </div>
+      <div class="mapa__palco" id="mapa-palco">
+        <svg class="mapa__reserva" id="mapa-svg" viewBox="0 0 100 70" aria-hidden="true"><path id="mapa-path" d=""/></svg>
+      </div>
     </div>
+  </section>
+
+  <!-- LINHA DO PEDIDO -->
+  <section class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+    <div class="conteudo">
+      <div class="pedido__cabeca">
+        <p class="sobre">Do primeiro clique à avaliação</p>
+        <h2 id="pedido-titulo">A linha do pedido</h2>
+      </div>
+      <div class="trilha">
+        <svg class="trilha__svg" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+          <path class="trilha__base" d="M50 0 C 90 120, 10 230, 50 340 S 90 560, 50 680 S 10 880, 50 1000"/>
+          <path class="trilha__fogo" id="trilha-fogo" d="M50 0 C 90 120, 10 230, 50 340 S 90 560, 50 680 S 10 880, 50 1000"/>
+        </svg>
+        <ol class="marcos">
+          <li class="marco"><span class="marco__n">1</span><div><h3>Encontrar</h3><p>Vitrine pública com empresas aprovadas pela CK, por cidade, bairro e categoria.</p></div></li>
+          <li class="marco"><span class="marco__n">2</span><div><h3>Pedir</h3><p>Pedido de produto ou solicitação de orçamento. A solicitação aguarda o aceite da empresa.</p></div></li>
+          <li class="marco"><span class="marco__n">3</span><div><h3>Aceite e reserva</h3><p>Aceito o pedido, o estoque reserva as unidades. O disponível cai, o físico continua.</p></div></li>
+          <li class="marco"><span class="marco__n">4</span><div><h3>Execução</h3><p>A ordem de serviço anda: iniciar, pausar, retomar. O cliente vê cada mudança.</p></div></li>
+          <li class="marco"><span class="marco__n">5</span><div><h3>Conversa no pedido</h3><p>Mensagens dentro do próprio atendimento, separadas por pedido, solicitação e OS.</p></div></li>
+          <li class="marco"><span class="marco__n">6</span><div><h3>Confirmação e avaliação</h3><p>O cliente confirma o recebimento ou pede revisão, e depois avalia a empresa.</p></div></li>
+        </ol>
+      </div>
     </div>
-  </main>
-  <footer id="rodape" class="rodape"></footer>
-  <noscript><p class="faixa-demo">O AutoniCK precisa de JavaScript habilitado para funcionar.</p></noscript>
+  </section>
+
+  <!-- CONFIANÇA -->
+  <section class="ck" id="ck" aria-labelledby="ck-titulo">
+    <div class="conteudo">
+      <h2 id="ck-titulo" class="ck__titulo">Com a CK de olho na vitrine</h2>
+      <div class="ck__grade">
+        <article class="ck__item"><span class="ck__ic" aria-hidden="true">✓</span><h3>Vitrine aprovada</h3><p>O cartão da empresa só aparece ao público depois da aprovação no painel da CK. O ERP funciona desde o primeiro dia.</p></article>
+        <article class="ck__item"><span class="ck__ic" aria-hidden="true">⚑</span><h3>Moderação</h3><p>Fila de aprovação, moderação de avaliações, contestações, denúncias e suspensão de vitrine.</p></article>
+        <article class="ck__item"><span class="ck__ic" aria-hidden="true">⬇</span><h3>Instalável</h3><p>Um PWA: instala na tela inicial. O cache guarda só arquivos estáticos, nunca dados privados.</p></article>
+        <article class="ck__item"><span class="ck__ic" aria-hidden="true">0</span><h3>Gratuito</h3><p>Sem mensalidade para clientes e empresas. Sem pagamentos reais na demonstração.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final" id="final" aria-labelledby="final-titulo">
+    <div class="final__flash" aria-hidden="true"></div>
+    <div class="conteudo final__caixa">
+      <h2 id="final-titulo" class="final__titulo"><span class="linha">Acenda</span><span class="linha">a sua forja</span></h2>
+      <p>Conheça o AutoniCK pela demonstração com dados fictícios, ou crie sua conta e acompanhe a evolução do produto.</p>
+      <div class="final__acoes">
+        <a class="btn btn--sol btn--grande btn--mag js-explode" href="/entrar.html"><span class="btn__txt">Criar conta</span></a>
+        <a class="btn btn--aco btn--grande btn--mag" href="/business/entrar.html"><span class="btn__txt">Experimentar</span></a>
+        <a class="btn btn--fantasma btn--grande btn--mag" href="/entrar.html"><span class="btn__txt">Entrar</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape__linha">
+    <span class="rodape__marca"><img src="/assets/pagina-inicial/autonick.webp" alt="" width="36" height="38"><span>Autoni<b>CK</b></span></span>
+    <p>Um produto CK Group · Conscious Knowledge</p>
+    <p class="rodape__nota">Em desenvolvimento. Demonstração com dados fictícios e sem pagamentos reais.</p>
+  </div>
+</footer>
+
+<script src="/vendor/gsap/gsap.min.js"></script>
+<script src="/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="/vendor/gsap/SplitText.min.js"></script>
+<script src="/vendor/gsap/DrawSVGPlugin.min.js"></script>
+<script src="/vendor/gsap/ScrambleTextPlugin.min.js"></script>
+<script src="/vendor/gsap/CustomEase.min.js"></script>
+<script type="module" src="/js/features/pagina-inicial/main.js"></script>
 </body>
 </html>

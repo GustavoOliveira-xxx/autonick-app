@@ -262,7 +262,7 @@ test('início do Cliente logado: "Precisa da sua ação" só com as próprias pe
 
 test('faixas das telas de entrada e conta não prometem que nada é salvo [simulação]', async ({ page, context }) => {
   await simular(context);
-  for (const caminho of ['/cliente/entrar.html', '/cliente/conta.html', '/business/entrar.html', '/business/conta.html', '/', '/ajuda.html']) {
+  for (const caminho of ['/cliente/entrar.html', '/cliente/conta.html', '/business/entrar.html', '/business/conta.html', '/entrar.html', '/ajuda.html']) {
     await page.goto(caminho);
     const faixa = page.locator('.faixa-demo').first();
     await expect(faixa).not.toContainText('Nada é salvo');

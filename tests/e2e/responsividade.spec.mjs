@@ -25,7 +25,7 @@ for (const [largura, altura] of TAMANHOS) {
 test('alvos de toque têm pelo menos 44 px de altura em 375px', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await escolherEmpresa(page);
-  for (const caminho of ['/', '/cliente/', '/business/dashboard.html']) {
+  for (const caminho of ['/', '/entrar.html', '/cliente/', '/business/dashboard.html']) {
     await page.goto(caminho);
     await page.waitForLoadState('networkidle');
     const pequenos = await page.$$eval('.botao, .navegacao a, .campo input, .campo select', (els) =>
