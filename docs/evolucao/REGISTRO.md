@@ -174,3 +174,24 @@ Base: `9d16626` (último SHA da entrega anterior). Mesma branch. Sem deploy, sem
 - Mudanças de superfície pública intencionais: `flags_ativas` é a única função nova liberada ao visitante (só liga/desliga de recursos
   da plataforma); os testes de privilégio foram atualizados para incluí-la.
 - Capturas depois (escuro, claro e celular) das 8 áreas: pasta de rascunho da sessão (dados fictícios); não versionadas.
+
+## Forja Solar, versão 2 (app 0.20.0)
+
+Remaster visual aprovado pelo idealizador no laboratório AutoniCK Remaster (direção A, Forja Solar, com as melhorias da versão 2).
+Só visual e micro-interações: nenhuma migration, rota de API, regra de negócio ou dado novo.
+
+- Camada nova `public/css/forja-solar.css`, carregada depois de `forja.css` (e de `apresentacao.css` na tela de entrada) nas 46 páginas
+  do app. Vale para o tema escuro nas áreas pública, Cliente e Business; a área CK continua na Noite Elétrica (D13b-07), o tema claro
+  continua o do M13b e a página inicial pública não usa a camada.
+- Fontes: Russo One nos títulos (ouro gravado), JetBrains Mono em rótulos, datas, valores e cabeçalhos de tabela (nova, OFL, licença em
+  `public/assets/fonts/OFL-JetBrains-Mono.txt`) e DM Sans no texto. A leitura ampliada continua trocando o texto para Atkinson Hyperlegible.
+- Peças: metal escovado e chanfro com fio de luz em cartões, fichas, tabelas, avisos e janelas; botões de ouro forjado que afundam;
+  campos em poço com foco que acende, erro com ícone e sinal de "conferido" (só visual); números que rolam no painel; carimbo nos avisos
+  de sucesso que confirmam uma decisão (depois da resposta do servidor); andamento da OS em quatro passos e linha do tempo que acende;
+  barra de estoque (disponível, reservado e mínimo); avisos temporários com barra de tempo; estados temáticos (martelo e faísca no
+  carregando, bigorna no vazio, lingote trincado no erro).
+- Novo módulo `public/js/ui/forja-solar.js` (sem efeito ao ser importado). Estilos só por arquivo e pelo CSSOM, dentro da CSP.
+- Movimento reduzido e animações decorativas desligadas pela CK: nada rola, carimba, pulsa ou acende. Efeitos contínuos param fora da tela.
+- Ficaram de fora, para decisão do idealizador, as propostas do laboratório: paleta que entende frases, linha do tempo ao vivo, painel do
+  dia, ações rápidas no polegar, modo privacidade de valores, orçamento para imprimir, lista de reposição, "Quem tocou?" em 3D,
+  fechamento de caixa conferido e lembrete de cobrança.

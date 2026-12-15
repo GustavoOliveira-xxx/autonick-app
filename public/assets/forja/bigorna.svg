@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" width="220" height="150">
+  <!-- Bigorna da Forja Solar (estado vazio). Decorativa, sem texto. -->
+  <defs>
+    <linearGradient id="ferro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c4868"/><stop offset=".35" stop-color="#33263b"/><stop offset="1" stop-color="#140d19"/></linearGradient>
+    <linearGradient id="cabo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a0602e"/><stop offset="1" stop-color="#4a2410"/></linearGradient>
+    <radialGradient id="brasa"><stop offset="0" stop-color="#ffd27a"/><stop offset=".35" stop-color="#ff7a2e" stop-opacity=".7"/><stop offset="1" stop-color="#e3302f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="110" cy="133" rx="80" ry="7" fill="#000" opacity=".45"/>
+  <path d="M70 54H172V68H158Q147 70 143 80L141 96 158 110V124H82V110L99 96 97 80Q93 70 82 68Q52 68 24 60Q48 54 70 54Z" fill="url(#ferro)" stroke="#6e5a7a" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M72 55.5H170" stroke="#e6d3ec" stroke-opacity=".4" stroke-width="1.5"/>
+  <path d="M84 111H156" stroke="#000" stroke-opacity=".4" stroke-width="2"/>
+  <rect x="150" y="41" width="56" height="7" rx="3.5" fill="url(#cabo)"/>
+  <rect x="128" y="34" width="24" height="20" rx="3" fill="url(#ferro)" stroke="#6e5a7a" stroke-width="1.5"/>
+  <circle cx="100" cy="48" r="13" fill="url(#brasa)"/>
+  <circle cx="100" cy="51" r="2.4" fill="#ffe6a0"/>
+  <path d="M40 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffd25a"/>
+  <path d="M196 78l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#ff9a2e"/>
+</svg>

@@ -4,6 +4,7 @@
  */
 import { el } from './dom.js';
 import { formatarCentavos } from '../domain/moeda.js';
+import { rolarNumero } from './forja-solar.js';
 
 /** Etiqueta de preço no lugar da foto que o produto não tem (o preço é o valor real, em texto). */
 export function etiquetaPreco(centavos) {
@@ -28,16 +29,10 @@ export async function comFioDourado(lugar, acao, rotulo = 'Atualizando') {
   try { return await acao(); } finally { clearTimeout(sinal); fio.remove(); }
 }
 
-/** Contagem do zero até o valor confirmado pelo sistema (nunca inventa: o alvo é o número que veio do banco). */
-export function contarAte(elemento, valor, formatar, duracaoMs = 1200) {
+/** Números que rolam até o valor confirmado pelo sistema (nunca inventa: o alvo é o número que veio do banco). */
+export function contarAte(elemento, valor, formatar) {
   if (!elemento || !Number.isFinite(valor)) return;
-  const final = formatar(valor);
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || valor === 0) { elemento.textContent = final; return; }
-  const t0 = performance.now();
-  const passo = (agora) => {
-    const k = Math.min(1, (agora - t0) / duracaoMs);
-    elemento.textContent = k < 1 ? formatar(Math.round(valor * (1 - Math.pow(1 - k, 3)))) : final;
-    if (k < 1) requestAnimationFrame(passo);
-  };
-  requestAnimationFrame(passo);
+  // Forja Solar: o texto final aparece na hora e os dígitos rolam até ele (sem números intermediários na tela).
+  if (valor === 0) { elemento.textContent = formatar(valor); return; }
+  rolarNumero(elemento, formatar(valor));
 }

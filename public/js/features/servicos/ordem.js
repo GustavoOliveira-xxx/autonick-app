@@ -18,7 +18,7 @@ import { ordem as lerOrdem, mudarEstado, atualizarDados, publicarAtualizacao, re
   registrarAcordo, gerarTituloCustos, proporHorario, responderReagendamento, retirarReagendamento, cancelarHorario,
   ACAO_OS, ACOES_POR_ESTADO, TIPO_CUSTO, RECORRENCIA, ESTADOS_ATIVOS } from '../../data/ordens.js';
 import { carregarContexto, navegacaoEmpresa, criarAnunciador, criarExecutor, dialogoFormulario, dinheiro, dataDeHoje } from './comum.js';
-import { chipOs, blocoValores, linhaDoTempoOs, blocoHorarioOs, itemReagendamento, cartaoCustos, blocoCancelamento, blocoGarantia, blocoCondicoes } from './ordens-comum.js';
+import { chipOs, trilhaOs, blocoValores, linhaDoTempoOs, blocoHorarioOs, itemReagendamento, cartaoCustos, blocoCancelamento, blocoGarantia, blocoCondicoes } from './ordens-comum.js';
 import { botaoPdf, nomeDeQuemGera } from '../../pdf/baixar.js';
 import { registrarExportacaoPdf } from '../../data/exportacao.js';
 import { resumoOs } from '../../pdf/documentos.js';
@@ -656,6 +656,7 @@ function desenhar() {
   const topo = el('div', { class: 'pilha' },
     el('p', {}, el('a', { class: 'botao botao--secundario', href: `/business/ordens.html?id=${encodeURIComponent(ctx.id)}` }, 'Voltar às ordens de serviço')),
     el('h2', { id: 'resumo-os' }, `OS nº ${o.numero} · ${o.servico} `, chipOs(o.estado)),
+    trilhaOs(o.estado),
     el('p', {}, `Cliente: ${o.cliente_nome}${o.origem === 'interna' ? ' (balcão ou telefone)' : ''} · `,
       el('a', { href: `/business/solicitacao.html?id=${encodeURIComponent(ctx.id)}&solicitacao=${encodeURIComponent(o.solicitacao_id)}` }, `solicitação nº ${o.solicitacao_numero}`)),
     o.revisao_pendente ? aviso('alerta', 'O cliente pediu revisão. Reabra a OS para atender.') : null,

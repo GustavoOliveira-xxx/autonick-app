@@ -309,5 +309,5 @@ Componentes de terceiros, com as licenças incluídas no repositório:
 - **pdf-lib** (MIT), em `public/vendor/pdf-lib`;
 - **three.js** (MIT), em `public/vendor/three` e `public/vendor/three-r187` (esta só para a página inicial);
 - **GSAP** (licença padrão sem custo da GreenSock, https://gsap.com/standard-license), em `public/vendor/gsap`;
-- fontes **Atkinson Hyperlegible**, **Barlow Condensed**, **IBM Plex**, **Russo One** e **DM Sans** (SIL Open Font License 1.1), em `public/assets/fonts`;
+- fontes **Atkinson Hyperlegible**, **Barlow Condensed**, **IBM Plex**, **Russo One**, **DM Sans** e **JetBrains Mono** (SIL Open Font License 1.1), em `public/assets/fonts`;
 - dependências Java (Spring Boot, PostgreSQL JDBC, Nimbus JOSE + JWT, zonky embedded-postgres, entre outras) e de teste em JavaScript (Playwright, axe-core, pdf.js), obtidas pelos gerenciadores de pacote sob as licenças de cada projeto.

@@ -23,6 +23,27 @@ import { carregarContexto, navegacaoEmpresa, criarAnunciador, criarExecutor, qua
 import { formatarDataHora } from '../empresa/comum.js';
 import { vazioComMomento } from '../../ui/forja3d/momentos.js';
 
+/**
+ * Barra do estoque (Forja Solar): disponível em ouro, reservado em listras de brasa e a marca do mínimo.
+ * Só desenho dos números que já estão na linha (aria-hidden); as larguras vão pelo CSSOM, permitido pela CSP.
+ */
+function barraEstoque(v) {
+  const fisico = Number(v.fisico);
+  const disp = Number(v.disponivel);
+  const res = Number(v.reservado);
+  const minimo = Number(v.estoque_minimo);
+  if (![fisico, disp, res].every(Number.isFinite) || fisico < 0) return null;
+  const escala = Math.max(fisico, Number.isFinite(minimo) ? minimo * 1.5 : 0, 1);
+  const pct = (n) => `${Math.max(0, Math.min(100, (n / escala) * 100)).toFixed(1)}%`;
+  const barra = el('span', { class: `barra-estoque${v.abaixo_minimo ? ' barra-estoque--baixo' : ''}`, 'aria-hidden': 'true' },
+    el('span', { class: 'barra-estoque__disp' }), el('span', { class: 'barra-estoque__res' }),
+    Number.isFinite(minimo) && minimo > 0 ? el('span', { class: 'barra-estoque__min' }) : null);
+  barra.style.setProperty('--disp', pct(Math.max(0, disp)));
+  barra.style.setProperty('--res', pct(Math.max(0, res)));
+  if (Number.isFinite(minimo)) barra.style.setProperty('--min', pct(minimo));
+  return barra;
+}
+
 iniciarLayout();
 const area = document.getElementById('conteudo-pagina');
 const nav = document.getElementById('navegacao');
@@ -63,12 +84,12 @@ function desenharSaldos() {
         el('th', { scope: 'row' }, el('a', { class: 'link-tabela', href: `/business/produto.html?id=${encodeURIComponent(ctx.id)}&produto=${encodeURIComponent(p.id)}` }, nomeVariacao(p, v)),
           p.venda_pausada ? el('span', { class: 'chip chip--alerta chip--pequeno' }, 'venda pausada') : null,
           p.sob_encomenda ? el('span', { class: 'chip chip--info chip--pequeno' }, 'sob encomenda') : null),
-        el('td', { 'data-rotulo': 'Código' }, v.sku ?? '—'),
-        el('td', { class: 'numero', 'data-rotulo': 'Disponível' }, el('span', { class: 'numero-grande' }, quantidadeLegivel(v.disponivel)),
+        el('td', { 'data-rotulo': 'Código' }, v.sku ?? 'sem código'),
+        el('td', { class: 'numero', 'data-rotulo': 'Disponível' }, el('span', { class: 'numero-grande' }, quantidadeLegivel(v.disponivel)), barraEstoque(v),
           v.abaixo_minimo ? el('span', { class: 'chip chip--alerta chip--pequeno' }, el('span', { 'aria-hidden': 'true' }, '! '), 'abaixo do mínimo') : null),
         ...(filtro.detalhes ? [el('td', { class: 'numero', 'data-rotulo': 'Físico' }, quantidadeLegivel(v.fisico)),
           el('td', { class: 'numero', 'data-rotulo': 'Reservado' }, quantidadeLegivel(v.reservado))] : []),
-        el('td', { class: 'numero', 'data-rotulo': 'Mínimo' }, v.estoque_minimo ?? '—'),
+        el('td', { class: 'numero', 'data-rotulo': 'Mínimo' }, v.estoque_minimo ?? 'sem mínimo'),
         el('td', { 'data-rotulo': 'Ações' }, el('div', { class: 'acoes-linha' }, hist)));
     }))))
     : dados.produtos.some((x) => x.ativo) ? vazio(filtro.baixo ? 'Nenhum produto abaixo do mínimo. Tudo certo!' : `Nenhum produto encontrado para "${filtro.busca}".`, null, 'tabela-saldos')
@@ -224,7 +245,7 @@ function tabelaHistorico(historico, comProduto = true) {
       el('td', { class: 'numero', 'data-rotulo': 'Quantidade' }, `${m.quantidade > 0 ? '+' : '−'}${quantidadeLegivel(Math.abs(m.quantidade))}`),
       el('td', { class: 'numero', 'data-rotulo': 'Físico depois' }, quantidadeLegivel(m.fisico_apos)),
       el('td', { 'data-rotulo': 'Por' }, m.ator_nome),
-      el('td', { 'data-rotulo': 'Motivo' }, m.motivo ?? '—', Number.isSafeInteger(m.custo_centavos) ? ` · custo ${formatarCentavos(m.custo_centavos)}` : ''),
+      el('td', { 'data-rotulo': 'Motivo' }, m.motivo ?? 'sem motivo', Number.isSafeInteger(m.custo_centavos) ? ` · custo ${formatarCentavos(m.custo_centavos)}` : ''),
       el('td', { 'data-rotulo': 'Ação' }, acao ?? ''));
   });
   return el('div', { class: 'tabela-container' }, el('table', { class: 'tabela', id: comProduto ? 'tabela-historico' : 'tabela-historico-item' },

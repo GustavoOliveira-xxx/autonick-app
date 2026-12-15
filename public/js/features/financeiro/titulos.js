@@ -30,7 +30,7 @@ let detalheId = parametro('titulo');
 
 const executar = criarExecutorFinanceiro({ area, anunciar, recarregar: () => carregar(), erroNoCampo });
 const podeBaixar = (t) => ctx.pode('financeiro.aprovar') || (t.tipo === 'receber' && t.origem_tipo === 'venda' && ctx.pode('vendas.registrar_recebimento'));
-const ORIGEM = { venda: 'Venda', manual: 'Lançada à mão', compra: 'Compra de fornecedor', recorrencia: 'Despesa recorrente' };
+const ORIGEM = { venda: 'Venda', manual: 'Lançada à mão', compra: 'Compra de fornecedor', recorrencia: 'Despesa recorrente', servico: 'Ordem de serviço' };
 
 function secaoFiltros() {
   const form = el('form', { id: 'form-filtros', class: 'pilha', role: 'search' },
@@ -51,7 +51,7 @@ function linha(t) {
   const ver = el('button', { type: 'button', class: 'botao botao--texto', 'data-ver': t.id }, 'Ver parcelas');
   ver.addEventListener('click', () => { detalheId = t.id; carregar(); });
   return el('tr', { 'data-titulo': t.id },
-    el('th', { scope: 'row' }, t.descricao, el('span', { class: 'campo__ajuda' }, ` ${t.tipo === 'pagar' ? 'A pagar' : 'A receber'} · ${ORIGEM[t.origem_tipo]}`)),
+    el('th', { scope: 'row' }, t.descricao, el('span', { class: 'campo__ajuda' }, ` ${t.tipo === 'pagar' ? 'A pagar' : 'A receber'} · ${ORIGEM[t.origem_tipo] ?? 'Outra origem'}`)),
     el('td', { 'data-rotulo': 'De ou para' }, t.contraparte ?? '—'),
     el('td', { 'data-rotulo': 'Categoria' }, t.categoria ?? '—'),
     el('td', { 'data-rotulo': 'Próximo vencimento' }, t.proximo_vencimento ? formatarData(t.proximo_vencimento) : '—'),

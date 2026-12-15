@@ -7,11 +7,31 @@ import { textoHorario } from '../../domain/servicos.js';
 import { formatarDataHora } from '../empresa/comum.js';
 import { ESTADO_OS, SITUACAO_PAGAMENTO, TIPO_CUSTO, ESTADO_CUSTO, ESTADO_REAGENDAMENTO } from '../../data/ordens.js';
 import { dinheiro, formatarData } from './comum.js';
+import { pausarForaDaTela } from '../../ui/forja-solar.js';
 
 const chip = (classe, icone, texto) => el('span', { class: `chip ${classe}` }, el('span', { 'aria-hidden': 'true' }, icone), texto);
 const CLASSE = { aguardando_inicio: 'chip--info', em_execucao: 'chip--alerta', pausada: 'chip--neutro', concluida: 'chip--sucesso', encerrada: 'chip--neutro',
   cancelada: 'chip--erro' };
 export const chipOs = (e) => chip(CLASSE[e] ?? 'chip--neutro', e === 'concluida' || e === 'encerrada' ? '✓' : e === 'cancelada' ? '×' : '•', ESTADO_OS[e] ?? e);
+
+/**
+ * Andamento da OS em quatro passos (Forja Solar): só desenho a partir do estado que já veio do banco, sem regra nova.
+ * O nome acessível diz o passo; os rótulos curtos dos passos são desenhados pelo CSS (data-rotulo), para não repetir
+ * na página o texto do selo de estado. A OS cancelada não tem trilha (o selo já diz).
+ */
+const PASSOS_OS = [['aguardando_inicio', 'Aguardando'], ['em_execucao', 'Em execução'], ['concluida', 'Concluída'], ['encerrada', 'Encerrada']];
+export function trilhaOs(estado) {
+  const atual = estado === 'pausada' ? 1 : PASSOS_OS.findIndex(([k]) => k === estado);
+  if (atual < 0) return null;
+  const nome = `Andamento da OS: passo ${atual + 1} de ${PASSOS_OS.length}, ${ESTADO_OS[estado] ?? estado}`;
+  const trilha = el('div', { class: 'trilha-os', role: 'img', 'aria-label': nome, 'data-passo': String(atual) },
+    ...PASSOS_OS.map(([, rotulo], i) => el('span', {
+      class: `trilha-os__passo${i < atual ? ' feito' : ''}${i === atual ? ' atual' : ''}${i === atual && estado === 'pausada' ? ' pausa' : ''}`,
+      'data-rotulo': i === atual && estado === 'pausada' ? 'Pausada' : rotulo,
+      'data-n': String(i + 1),
+    })));
+  return pausarForaDaTela(trilha);
+}
 
 /** Valor contratado e situação do pagamento registrada pela empresa (D9-25). */
 export function blocoValores(v, interno = false) {

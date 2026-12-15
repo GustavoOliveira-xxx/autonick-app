@@ -11,7 +11,7 @@
  *    (texto fixo, sem dado de ninguém); conversas, dados privados, relatórios
  *    e PDFs nunca entram no cache.
  */
-const VERSAO = 'autonick-estatico-v0.19.0';  // Página inicial pública nova (antes da entrada); a escolha de entrada foi para /entrar.html
+const VERSAO = 'autonick-estatico-v0.20.0';  // Forja Solar: novo visual do app (camada forja-solar.css, fontes e peças de interface)
 
 // Páginas que abrem sem conexão (a rede tem prioridade; o cache é só reserva).
 const PAGINAS_SEM_CONEXAO = ['/ajuda.html'];
@@ -29,6 +29,9 @@ const ARQUIVOS = [
   '/css/base.css',
   '/css/componentes.css',
   '/css/forja.css',
+  '/css/forja-solar.css',
+  '/js/ui/forja-solar.js',
+  '/assets/forja/bigorna.svg',
   '/js/features/offline.js',
   '/js/ui/layout.js',
   '/js/ui/navegacao-viva.js',
@@ -52,6 +55,11 @@ const ARQUIVOS = [
   '/assets/fonts/ibm-plex-mono-latin-400-normal.woff2',
   '/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2',
   '/assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2',
+  '/assets/fonts/russo-one-latin-400-normal.woff2',
+  '/assets/fonts/russo-one-latin-ext-400-normal.woff2',
+  '/assets/fonts/dm-sans-latin-wght-normal.woff2',
+  '/assets/fonts/jetbrains-mono-latin-400-normal.woff2',
+  '/assets/fonts/jetbrains-mono-latin-600-normal.woff2',
   '/assets/icons/favicon-32.png',
   '/assets/icons/icone-180.png',
   '/assets/icons/icone-192.png',

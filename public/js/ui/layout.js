@@ -14,6 +14,7 @@ import { iniciarConexao } from './conexao.js';
 import { capturarInstalacao, abertoComoApp } from './instalacao.js';
 import { iniciarNavegacaoViva } from './navegacao-viva.js';
 import { iniciarPaleta } from './paleta.js';
+import { iniciarForjaSolar } from './forja-solar.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 /** Ícone do conjunto próprio do AutoniCK (assets/icons/icones.svg), sempre decorativo. */
@@ -267,6 +268,7 @@ export function iniciarLayout() {
   if (area === 'cliente') acompanharSessaoNoCabecalho();
   if (area === 'business') acompanharSessaoNoMenu();
   iniciarNavegacaoViva();
+  iniciarForjaSolar();
   document.getElementById('cabecalho')?.replaceChildren(...montarCabecalho(area));
   document.getElementById('rodape')?.replaceChildren(montarRodape());
   const atalhos = barraCelular(area);
