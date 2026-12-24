@@ -1,0 +1,87 @@
+# AutoniCK num servidor sempre ligado (VM própria): PostgreSQL 18 + API Java/PWA + Caddy (HTTPS automático).
+# Nada hiberna: os contêineres reiniciam sozinhos (restart: unless-stopped) e só o Caddy fica aberto na internet.
+# Uso: ./preparar.sh (uma vez) e ./atualizar.sh (a cada nova versão). Detalhes em LEIA-ME.md.
+name: autonick
+
+services:
+  banco:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes:
+      - banco:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [interna]
+
+  # Roda e termina: aplica as migrations novas e gera segredos/api.env. Chamado pelo atualizar.sh.
+  instalador:
+    build:
+      context: ../..
+      dockerfile: deploy/servidor/Dockerfile.instalador
+    profiles: [instalacao]
+    network_mode: "service:banco"
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./segredos:/segredos
+    depends_on:
+      banco:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/render/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - path: ./segredos/api.env
+        required: false
+    environment:
+      AUTONICK_ARQUIVOS_PASTA: /dados/arquivos
+      AUTONICK_PROXIES_CONFIAVEIS: 172.30.0.0/24
+      AUTONICK_DEMO_ORIGENS: https://${DOMINIO}
+      PORT: "8081"
+    volumes:
+      - arquivos:/dados/arquivos
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/8081' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+    depends_on:
+      banco:
+        condition: service_healthy
+    networks: [interna]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMINIO: ${DOMINIO:?defina DOMINIO no .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_dados:/data
+      - caddy_config:/config
+    depends_on: [api]
+    networks: [interna]
+
+volumes:
+  banco:
+  arquivos:
+  caddy_dados:
+  caddy_config:
+
+networks:
+  interna:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

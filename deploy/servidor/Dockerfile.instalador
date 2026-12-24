@@ -1,0 +1,14 @@
+# Instalador do banco da demonstração (roda uma vez por atualização): aplica a emulação do Neon na primeira vez, as migrations
+# novas e a configuração pública, e gera as credenciais da API. Usa o mesmo código do InstalarBancoPublico.
+FROM eclipse-temurin:21-jdk
+WORKDIR /src
+COPY java/demo-pwa-local/.mvn .mvn
+COPY java/demo-pwa-local/mvnw java/demo-pwa-local/pom.xml ./
+RUN chmod +x mvnw && ./mvnw -q -B dependency:go-offline
+COPY java/demo-pwa-local/src src
+RUN ./mvnw -q -B compile dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory=target/dependency
+WORKDIR /autonick
+COPY db db
+COPY deploy/servidor/instalar-banco.sh /usr/local/bin/instalar-banco.sh
+RUN chmod +x /usr/local/bin/instalar-banco.sh
+ENTRYPOINT ["/usr/local/bin/instalar-banco.sh"]

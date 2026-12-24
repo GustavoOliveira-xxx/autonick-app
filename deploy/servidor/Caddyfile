@@ -1,0 +1,5 @@
+# HTTPS automático (Let's Encrypt) para o domínio em DOMINIO. Só Caddy fica exposto na internet (80 e 443).
+{$DOMINIO} {
+	encode gzip
+	reverse_proxy api:8081
+}

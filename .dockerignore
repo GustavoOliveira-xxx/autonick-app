@@ -1,0 +1,11 @@
+.git
+node_modules
+test-results
+tests
+design-lab
+referencias
+docs
+**/target
+deploy/servidor/.env
+deploy/servidor/segredos
+deploy/servidor/backups
