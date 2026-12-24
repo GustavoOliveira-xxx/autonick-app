@@ -18,7 +18,8 @@ import java.util.List;
  * nova do papel da API a cada início), sobe a API Java como processo filho em 127.0.0.1:8080 (ela entrega a PWA, monta o
  * cenário fictício na primeira vez e atende tudo em /api) e abre o navegador. Ctrl+C ou fechar a janela encerra a API e
  * o PostgreSQL; os dados continuam na pasta.
- * Variáveis: AUTONICK_LOCAL_PORTA (8080), AUTONICK_LOCAL_PASTA, AUTONICK_DEMO_ABRIR_NAVEGADOR=0.
+ * Variáveis: AUTONICK_LOCAL_PORTA (8080), AUTONICK_LOCAL_PASTA, AUTONICK_DEMO_ABRIR_NAVEGADOR=0, AUTONICK_SEGUIR_BRANCH
+ * (modo auditoria, ver {@link AtualizacaoAutomatica}).
  */
 public final class AutonickLocal {
 
@@ -103,6 +104,7 @@ public final class AutonickLocal {
         System.out.println("[autonick] Entre em Cliente ou Business e escolha uma pessoa fictícia (senha das contas: "
                 + "demo1234). Ctrl+C ou fechar esta janela encerra.");
         if (!"0".equals(env("AUTONICK_DEMO_ABRIR_NAVEGADOR", "1"))) abrir(endereco);
+        AtualizacaoAutomatica.iniciarSeConfigurada(raiz, base);
         Thread.currentThread().join();
     }
 
