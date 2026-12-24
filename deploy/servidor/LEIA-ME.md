@@ -10,32 +10,52 @@ internet ──443/80──► Caddy (HTTPS Let's Encrypt) ──► API Java + 
 
 ## Onde rodar (sem hibernar)
 
+Pesquisado em dezembro de 2026:
+
 | Opção | Custo | Observações |
 |---|---|---|
-| **Oracle Cloud Always Free** (recomendado) | R$ 0 | VM ARM Ampere com até 4 núcleos e 24 GB de RAM, sempre ligada. Pede cartão só para verificar a identidade (não cobra no plano Always Free). Às vezes a região está sem capacidade para ARM: tente de novo mais tarde ou outra zona. |
-| VPS pago (Hetzner, Contabo, Magalu Cloud, Locaweb etc.) | cerca de US$ 4 a 6 por mês | Mesmo passo a passo. Escolha pelo menos 2 GB de RAM. |
-| Render pago (Starter) | US$ 7 por mês | Não hiberna e não precisa desta pasta; o banco continua no Neon. |
-| Render gratuito + robô que acessa a cada 10 minutos | R$ 0 | Evita a hibernação, mas é um contorno frágil e o Render pode reiniciar a instância; não recomendado para uma versão "forte". |
+| **Oracle Cloud Always Free** (recomendado) | R$ 0 | VM ARM Ampere com **2 núcleos e 12 GB de RAM** (a Oracle reduziu de 4 e 24 GB em 2026), sempre ligada, com região em São Paulo. Pede cartão só para verificar a identidade. Às vezes falta capacidade para ARM na região: tente de novo mais tarde. |
+| Google Cloud e2-micro | R$ 0 | Sempre ligada, mas só 1 GB de RAM (apertado para Java + PostgreSQL), apenas em regiões dos EUA e 1 GB de saída de dados grátis por mês. Plano B. |
+| VPS pago (Hetzner, Contabo, Magalu Cloud etc.) | cerca de US$ 4 a 6 por mês | Mesmo passo a passo. Pelo menos 2 GB de RAM. |
+| Render gratuito, Koyeb, Cloud Run | R$ 0 | Hibernam sem acesso. Não resolvem. |
 
-Este guia segue a Oracle Cloud, mas qualquer servidor Ubuntu com Docker funciona igual.
+### Máquina ociosa (Oracle)
+
+A Oracle pode desligar uma instância gratuita que passe 7 dias "ociosa": CPU abaixo de 20% (percentil 95), rede abaixo de 20% e,
+nas máquinas ARM, memória abaixo de 20%. Um AutoniCK com pouco acesso ficaria abaixo nos três. Por isso o `preparar.sh`, ao ver
+uma máquina com 8 GB ou mais, faz a API reservar 3 GB de memória de verdade (cerca de 25% de 12 GB), o que tira a máquina da regra.
+Mesmo assim, se chegar um e-mail da Oracle avisando de instância ociosa, responda ligando-a de novo no painel e me avise.
 
 ## 1. Criar a máquina (Oracle Cloud)
 
-1. Crie a conta em https://www.oracle.com/cloud/free/ (região mais próxima: **Brazil East (São Paulo)** ou **Vinhedo**).
-2. **Compute > Instances > Create instance**:
-   - Imagem: **Ubuntu 24.04** (Canonical).
-   - Shape: **Ampere (VM.Standard.A1.Flex)**, 2 OCPU e 12 GB (dentro do gratuito).
-   - Baixe a chave SSH que a tela oferece (ou cole a sua).
-3. Anote o **IP público** da instância.
-4. Abra as portas 80 e 443: na instância, **Subnet > Default Security List > Add Ingress Rules**, origem `0.0.0.0/0`, TCP, portas
-   `80` e `443`.
+1. Crie a conta em https://signup.cloud.oracle.com (plano Free Tier).
+   - **Home Region: Brazil East (São Paulo).** Ela não pode ser trocada depois, e as máquinas grátis só existem na região de origem.
+   - O cartão é só verificação. Não ative o "Pay As You Go" por enquanto.
+2. **Menu > Compute > Instances > Create instance**:
+   - Name: `autonick`.
+   - Image: **Change image > Ubuntu > Canonical Ubuntu 24.04** (a versão sem "Minimal").
+   - Shape: **Change shape > Ampere > VM.Standard.A1.Flex**, **2 OCPUs e 12 GB** de memória. Confira a etiqueta "Always Free-eligible".
+   - Networking: deixe criar a rede nova e marque **Assign a public IPv4 address**.
+   - SSH keys: **Save private key** (guarde o arquivo `.key`; sem ele não dá para entrar na máquina).
+   - Create. Se aparecer "Out of capacity", tente de novo em algumas horas.
+3. Quando ficar **Running**, copie o **Public IP address**.
+4. Abra as portas 80 e 443: na página da instância, clique na **Subnet > Security > Default Security List > Add Ingress Rules**:
+   Source CIDR `0.0.0.0/0`, IP Protocol TCP, Destination Port Range `80,443`.
 
 ## 2. Preparar o servidor (uma vez)
 
-Conecte por SSH (`ssh ubuntu@IP_PUBLICO`) e rode:
+No Windows, abra o PowerShell na pasta onde salvou a chave e conecte:
+
+```powershell
+ssh -i .\NOME-DA-CHAVE.key ubuntu@IP_PUBLICO
+```
+
+Se o Windows reclamar das permissões da chave, rode antes `icacls .\NOME-DA-CHAVE.key /inheritance:r /grant:r "$($env:USERNAME):R"`.
+
+Já dentro do servidor:
 
 ```bash
-sudo apt-get update && sudo apt-get install -y docker.io docker-compose-v2 git
+curl -fsSL https://get.docker.com | sudo sh && sudo apt-get install -y git
 ```
 ```bash
 sudo usermod -aG docker ubuntu && newgrp docker
@@ -58,11 +78,13 @@ O HTTPS precisa de um nome. Três caminhos gratuitos:
 ## 4. Instalar o AutoniCK
 
 ```bash
-git clone https://github.com/GustavoOliveira-xxx/autonick.git && cd autonick/deploy/servidor
+git clone -b claude/clever-albattani-hxpp8k https://github.com/GustavoOliveira-xxx/autonick.git && cd autonick/deploy/servidor
 ```
 ```bash
 ./preparar.sh
 ```
+
+(O `-b` usa a branch onde este pacote está. Quando ele estiver na `main`, troque com `git -C ~/autonick switch main`.)
 
 O `preparar.sh` pergunta o domínio, cria o `.env` com uma senha aleatória do banco (só no servidor), sobe o PostgreSQL, aplica todas as
 migrations, gera as credenciais da API em `segredos/api.env` e liga API e Caddy. A primeira compilação leva alguns minutos. No fim:

@@ -46,6 +46,8 @@ services:
       AUTONICK_PROXIES_CONFIAVEIS: 172.30.0.0/24
       AUTONICK_DEMO_ORIGENS: https://${DOMINIO}
       PORT: "8081"
+      # Na Oracle Always Free o preparar.sh reserva 3 GB para a API (ver LEIA-ME, "Máquina ociosa").
+      JAVA_TOOL_OPTIONS: ${JAVA_OPCOES_API:--XX:MaxRAMPercentage=75 -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss512k}
     volumes:
       - arquivos:/dados/arquivos
     healthcheck:
