@@ -1,0 +1,27 @@
+# Mantém a demonstração do Render acordada (o plano gratuito hiberna após 15 minutos sem acesso).
+# Acessa a página inicial a cada 5 minutos, das 7h à meia-noite de Brasília: a página é estática, então o banco (Neon) não é
+# acordado à toa. As 750 horas gratuitas do Render são da conta inteira; a madrugada livre deixa horas para os outros serviços.
+# O GitHub só executa agendamentos que estão na branch principal e pode atrasá-los alguns minutos.
+name: manter acordado
+
+on:
+  schedule:
+    - cron: "*/5 10-23,0-2 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  acessar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: acessar a demonstração
+        run: |
+          for tentativa in 1 2 3; do
+            codigo=$(curl -s -o /dev/null -m 90 -w "%{http_code}" https://autonick.onrender.com/ || true)
+            echo "tentativa $tentativa: HTTP $codigo"
+            [ "$codigo" = "200" ] && exit 0
+            sleep 20
+          done
+          exit 1
