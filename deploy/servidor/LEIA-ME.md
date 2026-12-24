@@ -10,72 +10,57 @@ internet ──443/80──► Caddy (HTTPS Let's Encrypt) ──► API Java + 
 
 ## Onde rodar (sem hibernar)
 
-Pesquisado em dezembro de 2026:
+Pesquisado em dezembro de 2026, para pessoa física no Brasil e orçamento R$ 0:
 
-| Opção | Custo | Observações |
-|---|---|---|
-| **Oracle Cloud Always Free** (recomendado) | R$ 0 | VM ARM Ampere com **2 núcleos e 12 GB de RAM** (a Oracle reduziu de 4 e 24 GB em 2026), sempre ligada, com região em São Paulo. Pede cartão só para verificar a identidade. Às vezes falta capacidade para ARM na região: tente de novo mais tarde. |
-| Google Cloud e2-micro | R$ 0 | Sempre ligada, mas só 1 GB de RAM (apertado para Java + PostgreSQL), apenas em regiões dos EUA e 1 GB de saída de dados grátis por mês. Plano B. |
-| VPS pago (Hetzner, Contabo, Magalu Cloud etc.) | cerca de US$ 4 a 6 por mês | Mesmo passo a passo. Pelo menos 2 GB de RAM. |
-| Render gratuito, Koyeb, Cloud Run | R$ 0 | Hibernam sem acesso. Não resolvem. |
+| Opção | Situação |
+|---|---|
+| **Google Cloud e2-micro** (escolhida) | Grátis para sempre e sempre ligada. 1 GB de RAM, regiões só nos EUA, 30 GB de disco padrão e 1 GB por mês de saída de dados grátis. O pacote tem um modo econômico para ela: testado com limites de memória, a pilha toda usou cerca de 280 MB. |
+| Oracle Cloud Always Free | Máquina bem maior (2 núcleos, 12 GB), mas o cadastro no Brasil passou a aceitar só empresa, com CNPJ. Se um dia houver CNPJ, o pacote também funciona lá (o `preparar.sh` se ajusta sozinho). |
+| Render gratuito, Koyeb, Cloud Run | Hibernam sem acesso. Não resolvem. |
 
-### Máquina ociosa (Oracle)
+## 1. Conta no Google Cloud
 
-A Oracle pode desligar uma instância gratuita que passe 7 dias "ociosa": CPU abaixo de 20% (percentil 95), rede abaixo de 20% e,
-nas máquinas ARM, memória abaixo de 20%. Um AutoniCK com pouco acesso ficaria abaixo nos três. Por isso o `preparar.sh`, ao ver
-uma máquina com 8 GB ou mais, faz a API reservar 3 GB de memória de verdade (cerca de 25% de 12 GB), o que tira a máquina da regra.
-Mesmo assim, se chegar um e-mail da Oracle avisando de instância ociosa, responda ligando-a de novo no painel e me avise.
+1. Entre em https://console.cloud.google.com com a sua conta Google e aceite os termos.
+2. Clique em **Ativar avaliação gratuita** (ou "Try for free"). Pede cartão para verificar a identidade; a avaliação dá US$ 300
+   por 90 dias. Se aparecer tipo de conta, escolha **Individual / Pessoa física**. Se pedir CNPJ, pare e me avise.
+3. **Ative a conta completa logo em seguida** (faixa no topo do console, "Ativar conta completa"). Sem isso, a máquina é desligada
+   quando a avaliação acabar. A máquina e2-micro continua grátis; os créditos que sobrarem continuam valendo.
+4. **Alerta de gastos (obrigatório para dormir tranquilo):** menu **Faturamento > Orçamentos e alertas > Criar orçamento**,
+   valor **R$ 5**, alertas em 50%, 90% e 100%. Se algo começar a cobrar, chega e-mail antes.
 
-## 1. Criar a máquina (Oracle Cloud)
+## 2. Criar a máquina
 
-1. Crie a conta em https://signup.cloud.oracle.com (plano Free Tier).
-   - **Home Region: Brazil East (São Paulo).** Ela não pode ser trocada depois, e as máquinas grátis só existem na região de origem.
-   - O cartão é só verificação. Não ative o "Pay As You Go" por enquanto.
-2. **Menu > Compute > Instances > Create instance**:
-   - Name: `autonick`.
-   - Image: **Change image > Ubuntu > Canonical Ubuntu 24.04** (a versão sem "Minimal").
-   - Shape: **Change shape > Ampere > VM.Standard.A1.Flex**, **2 OCPUs e 12 GB** de memória. Confira a etiqueta "Always Free-eligible".
-   - Networking: deixe criar a rede nova e marque **Assign a public IPv4 address**.
-   - SSH keys: **Save private key** (guarde o arquivo `.key`; sem ele não dá para entrar na máquina).
-   - Create. Se aparecer "Out of capacity", tente de novo em algumas horas.
-3. Quando ficar **Running**, copie o **Public IP address**.
-4. Abra as portas 80 e 443: na página da instância, clique na **Subnet > Security > Default Security List > Add Ingress Rules**:
-   Source CIDR `0.0.0.0/0`, IP Protocol TCP, Destination Port Range `80,443`.
+Menu **Compute Engine > Instâncias de VM** (na primeira vez clique em **Ativar** a API e espere um minuto) **> Criar instância**:
 
-## 2. Preparar o servidor (uma vez)
+- **Nome:** `autonick`.
+- **Região:** **us-east1 (Carolina do Sul)**, a mais próxima do Brasil entre as gratuitas. Zona: qualquer uma.
+- **Configuração da máquina:** série **E2**, tipo **e2-micro** (o painel pode mostrar um preço estimado; o nível gratuito desconta).
+- **SO e armazenamento > Alterar:**
+  - Sistema operacional **Ubuntu**, versão **Ubuntu 24.04 LTS** (x86/64, não a "Minimal" nem a Arm).
+  - Tipo de disco: **Disco permanente padrão** (Standard persistent disk). O padrão da tela costuma ser "equilibrado", que é cobrado.
+  - Tamanho: **30 GB**.
+- **Proteção de dados / Backups:** escolha **Sem backups** (os snapshots automáticos são cobrados; o `backup.sh` cuida do banco).
+- **Rede:** marque **Permitir tráfego HTTP** e **Permitir tráfego HTTPS**.
+- **Observabilidade:** desmarque a instalação do Ops Agent (consome memória).
+- **Criar.** Quando aparecer o círculo verde, copie o **IP externo**.
 
-No Windows, abra o PowerShell na pasta onde salvou a chave e conecte:
+## 3. Entrar na máquina e instalar o Docker
 
-```powershell
-ssh -i .\NOME-DA-CHAVE.key ubuntu@IP_PUBLICO
-```
-
-Se o Windows reclamar das permissões da chave, rode antes `icacls .\NOME-DA-CHAVE.key /inheritance:r /grant:r "$($env:USERNAME):R"`.
-
-Já dentro do servidor:
+Na lista de instâncias, clique em **SSH** ao lado da `autonick`. Abre um terminal no navegador, sem precisar de chave. Cole:
 
 ```bash
-curl -fsSL https://get.docker.com | sudo sh && sudo apt-get install -y git
-```
-```bash
-sudo usermod -aG docker ubuntu && newgrp docker
+curl -fsSL https://get.docker.com | sudo sh && sudo apt-get install -y git && sudo usermod -aG docker $USER && newgrp docker
 ```
 
-As imagens Ubuntu da Oracle bloqueiam as portas também no firewall interno. Libere 80 e 443:
+### Domínio
 
-```bash
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 80 -j ACCEPT && sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT && sudo netfilter-persistent save
-```
-
-## 3. Domínio
-
-O HTTPS precisa de um nome. Três caminhos gratuitos:
-
-- **Sem domínio:** use o IP com `sslip.io`. Para o IP `129.151.10.20`, o domínio é `129-151-10-20.sslip.io`.
-- **DuckDNS** (https://www.duckdns.org): um nome como `autonick.duckdns.org` apontando para o IP.
-- **Domínio próprio:** crie um registro `A` apontando para o IP.
+O HTTPS precisa de um nome. Sem domínio próprio, use o IP com `sslip.io`: para o IP `34.75.10.20`, o domínio é
+`34-75-10-20.sslip.io`. Também servem um nome do DuckDNS (https://www.duckdns.org) ou um domínio próprio com registro `A` para o IP.
+Se a máquina for parada e ligada de novo pelo painel, o IP pode mudar; aí rode `nano .env`, troque o `DOMINIO` e rode `./atualizar.sh --sem-git`.
 
 ## 4. Instalar o AutoniCK
+
+Ainda no terminal SSH:
 
 ```bash
 git clone -b claude/clever-albattani-hxpp8k https://github.com/GustavoOliveira-xxx/autonick-app.git && cd autonick-app/deploy/servidor
@@ -87,7 +72,7 @@ git clone -b claude/clever-albattani-hxpp8k https://github.com/GustavoOliveira-x
 (O `-b` usa a branch onde este pacote está. Quando ele estiver na `main`, troque com `git -C ~/autonick-app switch main`.)
 
 O `preparar.sh` pergunta o domínio, cria o `.env` com uma senha aleatória do banco (só no servidor), sobe o PostgreSQL, aplica todas as
-migrations, gera as credenciais da API em `segredos/api.env` e liga API e Caddy. A primeira compilação leva alguns minutos. No fim:
+migrations, gera as credenciais da API em `segredos/api.env` e liga API e Caddy. Numa e2-micro ele também cria 2 GB de swap e liga o modo econômico. A primeira compilação leva de 10 a 20 minutos nessa máquina pequena; é normal. No fim:
 
 ```
 https://SEU_DOMINIO/            página inicial
@@ -133,6 +118,12 @@ gunzip -c backups/ARQUIVO.sql.gz | docker compose exec -T banco psql -U postgres
 
 Os contêineres têm `restart: unless-stopped`: voltam sozinhos se o processo cair ou a máquina reiniciar. O banco não fica exposto na
 internet (só na rede interna do Docker); apenas o Caddy abre 80 e 443.
+
+## Custos a vigiar (Google)
+
+- Saída de dados acima de 1 GB por mês é cobrada (centavos por GB). A primeira visita baixa poucos MB, então uma demonstração com
+  pouco acesso fica dentro. O alerta de R$ 5 avisa antes de qualquer susto.
+- Disco "equilibrado" ou SSD, snapshots, uma segunda VM ou outra região fora das três gratuitas são cobrados.
 
 ## O que muda em relação ao Render
 
