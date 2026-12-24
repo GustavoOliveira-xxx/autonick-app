@@ -78,13 +78,13 @@ O HTTPS precisa de um nome. Três caminhos gratuitos:
 ## 4. Instalar o AutoniCK
 
 ```bash
-git clone -b claude/clever-albattani-hxpp8k https://github.com/GustavoOliveira-xxx/autonick.git && cd autonick/deploy/servidor
+git clone -b claude/clever-albattani-hxpp8k https://github.com/GustavoOliveira-xxx/autonick-app.git && cd autonick-app/deploy/servidor
 ```
 ```bash
 ./preparar.sh
 ```
 
-(O `-b` usa a branch onde este pacote está. Quando ele estiver na `main`, troque com `git -C ~/autonick switch main`.)
+(O `-b` usa a branch onde este pacote está. Quando ele estiver na `main`, troque com `git -C ~/autonick-app switch main`.)
 
 O `preparar.sh` pergunta o domínio, cria o `.env` com uma senha aleatória do banco (só no servidor), sobe o PostgreSQL, aplica todas as
 migrations, gera as credenciais da API em `segredos/api.env` e liga API e Caddy. A primeira compilação leva alguns minutos. No fim:
@@ -99,11 +99,11 @@ https://SEU_DOMINIO/api/saude   {"api":"ok","banco":"ok"}
 Depois de enviar a nova versão para o GitHub (branch que o servidor usa, normalmente `main`):
 
 ```bash
-cd ~/autonick/deploy/servidor && ./atualizar.sh
+cd ~/autonick-app/deploy/servidor && ./atualizar.sh
 ```
 
 Ele faz, em ordem: `git pull`, **backup do banco**, compilação, migrations novas (idempotente: só aplica as que faltam) e troca da
-API. O segredo das sessões é mantido, então ninguém é deslogado pela atualização. Para outra branch: `git -C ~/autonick switch NOME`
+API. O segredo das sessões é mantido, então ninguém é deslogado pela atualização. Para outra branch: `git -C ~/autonick-app switch NOME`
 antes.
 
 ## 6. Backups
@@ -112,7 +112,7 @@ antes.
 - Backup diário automático às 4h:
 
 ```bash
-(crontab -l 2>/dev/null; echo "0 4 * * * $HOME/autonick/deploy/servidor/backup.sh >> $HOME/autonick-backup.log 2>&1") | crontab -
+(crontab -l 2>/dev/null; echo "0 4 * * * $HOME/autonick-app/deploy/servidor/backup.sh >> $HOME/autonick-backup.log 2>&1") | crontab -
 ```
 
 - Para guardar fora da máquina, copie a pasta `backups` de tempos em tempos (por exemplo com `scp` para o seu computador).
