@@ -187,7 +187,7 @@ public/
     features/ telas, por área e módulo
     ui/       layout, formulários, diálogos e estados
     pdf/      documentos gerados no navegador
-  vendor/   pdf-lib, three.js e GSAP, com as licenças e avisos
+  vendor/   pdf-lib e three.js, com as licenças e avisos
   assets/   marca, ícones, fontes e capturas do manifesto
 ```
 
@@ -241,7 +241,7 @@ Variáveis opcionais: `AUTONICK_LOCAL_PORTA` (padrão 8080), `AUTONICK_LOCAL_PAS
 
 O cenário fictício é montado pela própria API, chamando as mesmas funções que as telas usam. São quatro empresas de setores diferentes (assistência técnica, doceria, serviços elétricos e ateliê de costura), com produtos, estoque, vendas, contas a pagar, pedidos, orçamentos, ordens de serviço em vários estados, avaliação e mensagens.
 
-Na página inicial, clique em **Entrar**, escolha **Cliente** ou **Business** e depois uma pessoa em **Entrar na demonstração**. O botão **Experimentar** abre direto a entrada Business. Também é possível usar o formulário de entrada com o e-mail da pessoa e a senha `demo1234`. Todos os endereços usam o domínio reservado `autonick-teste.example`, que não recebe e-mails.
+Na página inicial, clique em **Entrar**, escolha **Cliente** ou **Business** e depois uma pessoa em **Entrar na demonstração**. O botão **Ver demonstração** abre direto a entrada Business. Também é possível usar o formulário de entrada com o e-mail da pessoa e a senha `demo1234`. Todos os endereços usam o domínio reservado `autonick-teste.example`, que não recebe e-mails.
 
 | Pessoa | Área | E-mail | O que mostra |
 | --- | --- | --- | --- |
@@ -295,7 +295,7 @@ Os números acima vêm da execução local mais recente, em Linux com JDK 21 e P
 - Na demonstração pública, o limite de cenários por origem confia no cabeçalho `X-Forwarded-For` repassado pelo proxy à frente da API, e os limites de uso ficam em memória, por instância.
 - Sair da demonstração apaga o cookie, mas a sessão emitida continua válida até expirar, em até 8 horas.
 - Ordens de serviço sem responsável aparecem na lista como "responsável: Pessoa sem nome".
-- Na execução local, a faixa de aviso da página inicial ainda mostra o texto da versão de desenvolvimento, enquanto as demais páginas mostram a faixa da demonstração.
+- Na execução local, a página inicial informa na capa e no rodapé que o AutoniCK está em desenvolvimento; a faixa da demonstração aparece nas demais páginas.
 
 ## Próximos passos
 
@@ -307,7 +307,6 @@ AutoniCK é uma iniciativa da **CK Group**. O nome, a marca, os logotipos e a id
 
 Componentes de terceiros, com as licenças incluídas no repositório:
 - **pdf-lib** (MIT), em `public/vendor/pdf-lib`;
-- **three.js** (MIT), em `public/vendor/three` e `public/vendor/three-r187` (esta só para a página inicial);
-- **GSAP** (licença padrão sem custo da GreenSock, https://gsap.com/standard-license), em `public/vendor/gsap`;
-- fontes **Atkinson Hyperlegible**, **Barlow Condensed**, **IBM Plex**, **Russo One**, **DM Sans** e **JetBrains Mono** (SIL Open Font License 1.1), em `public/assets/fonts`;
+- **three.js** (MIT), em `public/vendor/three`;
+- fontes **Atkinson Hyperlegible**, **Barlow Condensed**, **IBM Plex**, **Russo One**, **DM Sans**, **JetBrains Mono**, **Bangers**, **Barlow** e **Caveat** (SIL Open Font License 1.1), em `public/assets/fonts`;
 - dependências Java (Spring Boot, PostgreSQL JDBC, Nimbus JOSE + JWT, zonky embedded-postgres, entre outras) e de teste em JavaScript (Playwright, axe-core, pdf.js), obtidas pelos gerenciadores de pacote sob as licenças de cada projeto.

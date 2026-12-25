@@ -17,7 +17,8 @@ try {
   for (const [nome, largura, altura] of [['inicio-estreita', 540, 1200], ['inicio-larga', 1280, 800]]) {
     const pagina = await navegador.newPage({ viewport: { width: largura, height: altura }, deviceScaleFactor: 1, locale: 'pt-BR' });
     await pagina.goto(`http://127.0.0.1:${PORTA}/`);
-    await pagina.waitForLoadState('networkidle');
+    await pagina.waitForSelector('#cena.ok');   // a cena abriu; depois, o tempo do lápis terminar a capa
+    await espera(12_000);
     await pagina.screenshot({ path: `public/assets/capturas/${nome}.png` });
     await pagina.close();
   }
