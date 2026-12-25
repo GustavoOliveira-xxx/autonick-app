@@ -11,7 +11,7 @@
  *    (texto fixo, sem dado de ninguém); conversas, dados privados, relatórios
  *    e PDFs nunca entram no cache.
  */
-const VERSAO = 'autonick-estatico-v0.20.0';  // Forja Solar: novo visual do app (camada forja-solar.css, fontes e peças de interface)
+const VERSAO = 'autonick-estatico-v0.20.1';  // logo refeita em alta definição e selo novo no cabeçalho e nos ícones
 
 // Páginas que abrem sem conexão (a rede tem prioridade; o cache é só reserva).
 const PAGINAS_SEM_CONEXAO = ['/ajuda.html'];
@@ -38,7 +38,8 @@ const ARQUIVOS = [
   '/js/ui/paleta.js',
   '/js/ui/modal.js',
   '/js/tema-inicial.js',
-  '/assets/brand/autonick-capacete-sino.svg',
+  '/assets/brand/autonick-selo-192.webp',
+  '/assets/brand/autonick-selo-192.png',
   '/js/ui/dom.js',
   '/js/ui/notificacoes.js',
   '/js/ui/sw-registro.js',

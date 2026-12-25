@@ -18,7 +18,7 @@ Conferir 'API e banco respondem (/api/saude)' { $s = Invoke-RestMethod -Uri "$ba
 foreach ($p in '/', '/business/', '/business/entrar.html', '/business/minhas-empresas.html', '/business/atividades.html', '/business/agenda.html', '/business/compras.html', '/business/fornecedores.html', '/ck-admin/', '/cliente/') {
   Conferir "página $p abre" { (Status $p) -eq 200 }
 }
-foreach ($a in '/js/ui/paleta.js', '/js/ui/abas.js', '/js/ui/forja3d/mao.js', '/assets/brand/autonick-capacete-sino.svg') {
+foreach ($a in '/js/ui/paleta.js', '/js/ui/abas.js', '/js/ui/forja3d/mao.js', '/assets/brand/autonick-selo-192.webp') {
   Conferir "arquivo $a disponível" { (Status $a) -eq 200 }
 }
 Conferir 'arquivo inexistente responde 404 (sem expor erro interno)' { (Status '/api/arquivos/00000000-0000-4000-8000-000000000000') -eq 404 }
