@@ -195,3 +195,14 @@ Só visual e micro-interações: nenhuma migration, rota de API, regra de negóc
 - Ficaram de fora, para decisão do idealizador, as propostas do laboratório: paleta que entende frases, linha do tempo ao vivo, painel do
   dia, ações rápidas no polegar, modo privacidade de valores, orçamento para imprimir, lista de reposição, "Quem tocou?" em 3D,
   fechamento de caixa conferido e lembrete de cobrança.
+
+## Logo em alta definição e selo (app 0.20.1)
+
+Pedido do idealizador depois do laboratório de páginas iniciais: tirar o serrilhado da logo. O desenho não mudou.
+
+- Logo principal, logo Empresarial e arte da página inicial reconstruídas em alta definição (contornos refeitos e borda do recorte limpa),
+  com os mesmos nomes de arquivo em `public/assets/`. Originais polidos em `referencias/` (`*_polida_*.webp`).
+- Selo novo (elmo e folha dentro de um medalhão) para tamanhos pequenos: marca do cabeçalho em todas as áreas, topo e rodapé da página
+  inicial, ícone da aba e ícones do app instalado, no lugar do capacete-sino e do "AK" provisório. Fonte: `referencias/autonick-selo-1024.png`;
+  os ícones saem de `npm run icones`.
+- `autonick-capacete-sino.svg` continua no repositório, sem uso nas páginas.

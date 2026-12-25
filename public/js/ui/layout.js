@@ -89,7 +89,7 @@ function marca(area) {
   const empresarial = area === 'business';
   return el('a', { href: empresarial ? '/business/' : area === 'ck' ? '/ck-admin/' : '/', class: 'marca',
     'aria-label': `AutoniCK${empresarial ? ' Business' : area === 'ck' ? ' Admin' : ''}, página inicial` },
-  el('img', { class: 'marca__logo', src: '/assets/brand/autonick-capacete-sino.svg', width: '256', height: '256', alt: '', decoding: 'async' }),
+  el('img', { class: 'marca__logo', src: '/assets/brand/autonick-selo-192.webp', width: '192', height: '192', alt: '', decoding: 'async' }),
   el('span', { class: 'marca__texto', 'aria-hidden': 'true' }, 'Autoni', el('b', {}, 'CK'),
     empresarial ? el('small', {}, 'Business') : area === 'ck' ? el('small', {}, 'Admin · sala de controle') : null));
 }
