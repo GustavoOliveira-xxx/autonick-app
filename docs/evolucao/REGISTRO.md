@@ -206,3 +206,16 @@ Pedido do idealizador depois do laboratório de páginas iniciais: tirar o serri
   inicial, ícone da aba e ícones do app instalado, no lugar do capacete-sino e do "AK" provisório. Fonte: `referencias/autonick-selo-1024.png`;
   os ícones saem de `npm run icones`.
 - `autonick-capacete-sino.svg` continua no repositório, sem uso nas páginas.
+
+## Página inicial "Gibi a lápis" (app 0.21.0)
+
+Escolha do idealizador no laboratório "AutoniCK: fora do papel": sai a página da forja solar e entra a do slogan "Sua gestão fora do papel".
+
+- Um caderno 3D acompanha a rolagem: o lápis desenha cada página em cerca de 2 segundos, os desenhos se levantam como um livro pop-up e
+  ganham cor. Quem passa rápido vê as páginas já prontas; quem para vê o lápis desenhar. Clicar na página refaz o desenho.
+- Capítulos: painel, vendas, estoque, ordens de serviço, agenda, financeiro e o lado do cliente. Depois: telas reais do aplicativo (dados
+  fictícios), recursos, três passos e perguntas. O Bong aparece só como mascote, perto do fim.
+- Código em `public/js/features/pagina-inicial/` (`main.js`, `cena.js` e apoio), estilos em `public/css/pagina-inicial.css` e artes em
+  `public/assets/pagina-inicial/`. Usa o three.js r160 que o app já tinha; o GSAP e o three.js r187, só da página antiga, saíram.
+- Sem WebGL a página continua completa com a arte parada; com movimento reduzido, as páginas aparecem prontas, sem animação.
+- Tudo local e dentro da CSP: nenhum script ou estilo embutido, nenhuma fonte ou biblioteca de fora.

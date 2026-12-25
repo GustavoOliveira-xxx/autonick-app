@@ -11,7 +11,7 @@
  *    (texto fixo, sem dado de ninguém); conversas, dados privados, relatórios
  *    e PDFs nunca entram no cache.
  */
-const VERSAO = 'autonick-estatico-v0.20.1';  // logo refeita em alta definição e selo novo no cabeçalho e nos ícones
+const VERSAO = 'autonick-estatico-v0.21.0';  // página inicial nova: Gibi a lápis
 
 // Páginas que abrem sem conexão (a rede tem prioridade; o cache é só reserva).
 const PAGINAS_SEM_CONEXAO = ['/ajuda.html'];
