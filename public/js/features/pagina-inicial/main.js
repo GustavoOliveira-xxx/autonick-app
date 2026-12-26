@@ -30,3 +30,6 @@ function temWebgl() {
 const semCena = () => document.documentElement.classList.add('sem3d');
 if (temWebgl()) import('./cena.js').then(({ iniciarGibi }) => iniciarGibi()).catch(semCena);
 else semCena();
+
+// Modo auditoria: recarrega sozinha quando chega versão nova (fora dele, não faz nada).
+import('../../ui/auditoria.js').then((m) => m.seguirAuditoria()).catch(() => {});

@@ -219,3 +219,10 @@ Escolha do idealizador no laboratório "AutoniCK: fora do papel": sai a página 
   `public/assets/pagina-inicial/`. Usa o three.js r160 que o app já tinha; o GSAP e o three.js r187, só da página antiga, saíram.
 - Sem WebGL a página continua completa com a arte parada; com movimento reduzido, as páginas aparecem prontas, sem animação.
 - Tudo local e dentro da CSP: nenhum script ou estilo embutido, nenhuma fonte ou biblioteca de fora.
+
+## Auditoria que se atualiza sozinha (app 0.21.1)
+
+- `AtualizacaoAutomatica` passa a aplicar na hora, sem parar a API, as versões que só mudam páginas, documentos ou testes; com Java ou
+  banco, continua reiniciando. Só avanço simples: nunca descarta alterações da pasta. A janela avisa quando o GitHub não responde.
+- A API informa o commit em uso na configuração pública (`auditoria`, só com `autonick.pwa.versao-arquivo`), e `public/js/ui/auditoria.js`
+  recarrega a página aberta quando ele muda. Com campo preenchido ou janela aberta, avisa em vez de recarregar (mesma regra da D13-03).

@@ -2,7 +2,7 @@
 rem AutoniCK para auditoria: baixa, roda e se atualiza sozinho a partir da branch "auditoria" do GitHub.
 rem
 rem Uso: copie este arquivo para a Area de Trabalho e de dois cliques. Deixe a janela aberta enquanto audita.
-rem Enquanto estiver aberto, confere a cada minuto se ha versao nova; se houver, reinicia ja atualizado (F5 no navegador).
+rem Enquanto estiver aberto, confere a cada minuto se ha versao nova; se houver, atualiza, e o navegador recarrega sozinho.
 rem Precisa do Git e de um JDK 21 ou mais novo. Codigo e dados ficam em %LOCALAPPDATA%\AutoniCK\auditoria,
 rem separados da demonstracao local de sempre (AutoniCK-local.cmd).
 setlocal EnableDelayedExpansion

@@ -66,6 +66,7 @@ public final class AutonickLocal {
         boolean novo = banco.preparar(raiz, restaurar);
         System.out.println(novo ? "[autonick] banco da demonstração criado." : "[autonick] banco da demonstração existente preservado.");
 
+        AtualizacaoAutomatica auditoria = AtualizacaoAutomatica.preparar(raiz, base);
         Files.writeString(base.resolve("api.properties"), String.join("\n",
                 "# Gerado a cada início da demonstração local. Só 127.0.0.1; senha aleatória do papel da API.",
                 "server.address=127.0.0.1",
@@ -78,6 +79,7 @@ public final class AutonickLocal {
                 "autonick.demo.montar-cenario=true",
                 "autonick.pwa.pasta=" + valorDePropriedade(raiz.resolve("public").toString().replace('\\', '/')),
                 "autonick.pwa.backend=java-local",
+                auditoria == null ? "" : "autonick.pwa.versao-arquivo=" + valorDePropriedade(auditoria.arquivoVersao().toString().replace('\\', '/')),
                 "autonick.arquivos.pasta=" + valorDePropriedade(arquivos.toString().replace('\\', '/')), ""));
         try {
             Files.setPosixFilePermissions(base.resolve("api.properties"), java.nio.file.attribute.PosixFilePermissions.fromString("rw-------"));
@@ -104,7 +106,7 @@ public final class AutonickLocal {
         System.out.println("[autonick] Entre em Cliente ou Business e escolha uma pessoa fictícia (senha das contas: "
                 + "demo1234). Ctrl+C ou fechar esta janela encerra.");
         if (!"0".equals(env("AUTONICK_DEMO_ABRIR_NAVEGADOR", "1"))) abrir(endereco);
-        AtualizacaoAutomatica.iniciarSeConfigurada(raiz, base);
+        if (auditoria != null) auditoria.iniciar();
         Thread.currentThread().join();
     }
 

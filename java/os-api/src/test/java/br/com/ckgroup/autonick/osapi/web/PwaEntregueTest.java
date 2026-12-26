@@ -31,6 +31,8 @@ class PwaEntregueTest {
 
     private static final HttpClient HTTP = HttpClient.newHttpClient();
 
+    private static Path versao;
+
     @LocalServerPort
     int porta;
 
@@ -54,6 +56,8 @@ class PwaEntregueTest {
             Files.copy(raiz.resolve("public").resolve(pagina), destino);
         }
         registro.add("autonick.pwa.pasta", pwa::toString);
+        versao = pwa.resolveSibling("versao-auditoria.txt");
+        registro.add("autonick.pwa.versao-arquivo", versao::toString);
     }
 
     @Test
@@ -64,6 +68,18 @@ class PwaEntregueTest {
         assertThat(get("/business/entrar.html").statusCode()).isEqualTo(200);
         assertThat(get("/js/config/public-config.js").body()).contains("\"backend\":\"java-local\"");
         assertThat(get("/nao-existe.html").statusCode()).isEqualTo(404);
+    }
+
+    @Test
+    void modoAuditoriaInformaOCommitEmUsoSemReiniciar() throws Exception {
+        Files.deleteIfExists(versao);
+        assertThat(get("/js/config/public-config.js").body()).doesNotContain("auditoria");
+        Files.writeString(versao, "a".repeat(40));
+        assertThat(get("/js/config/public-config.js").body()).contains("\"auditoria\":\"" + "a".repeat(40) + "\"");
+        Files.writeString(versao, "b".repeat(40) + "\n");
+        assertThat(get("/js/config/public-config.js").body()).contains("\"auditoria\":\"" + "b".repeat(40) + "\"");
+        Files.writeString(versao, "<script>");
+        assertThat(get("/js/config/public-config.js").body()).doesNotContain("auditoria");
     }
 
     /**

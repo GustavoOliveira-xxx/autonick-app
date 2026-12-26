@@ -293,6 +293,7 @@ export function iniciarLayout() {
   registrarServiceWorker();
   capturarInstalacao();
   iniciarConexao();
+  import('./auditoria.js').then((m) => m.seguirAuditoria()).catch(() => {});   // só no modo auditoria
 }
 
 /** Lugar do sino de notificações: o módulo (que fala com o servidor) só carrega nas áreas com conta, sem pesar na Ajuda offline. */

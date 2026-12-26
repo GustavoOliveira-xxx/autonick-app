@@ -7,15 +7,20 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  *
  * @param pasta   pasta {@code public/} do repositório; vazia = a API não entrega a PWA (por exemplo, com a PWA numa hospedagem estática separada)
  * @param backend nome do modo que a PWA mostra e usa: {@code java-local} ou {@code java-online}
+ * @param versaoArquivo modo auditoria: arquivo com o commit em uso, informado às páginas para se recarregarem; vazio = desligado
  */
 @ConfigurationProperties("autonick.pwa")
-public record PwaProperties(String pasta, String backend) {
+public record PwaProperties(String pasta, String backend, String versaoArquivo) {
 
     public PwaProperties {
         if (backend == null || backend.isBlank()) backend = "java-local";
         if (!backend.equals("java-local") && !backend.equals("java-online")) {
             throw new IllegalArgumentException("autonick.pwa.backend deve ser java-local ou java-online");
         }
+    }
+
+    public boolean auditoria() {
+        return versaoArquivo != null && !versaoArquivo.isBlank();
     }
 
     public boolean ativa() {
